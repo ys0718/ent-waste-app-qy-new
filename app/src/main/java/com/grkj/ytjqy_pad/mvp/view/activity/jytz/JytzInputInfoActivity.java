@@ -174,6 +174,8 @@ public class JytzInputInfoActivity extends WeightBaseActivity<JytzInputInfoPrese
         isCopy = getIntent().getBooleanExtra(Constants.IS_COPY, false);
         initWeight();
 
+        et_item8.setHint("请选择");
+
         if (isCopy) {
             isGetWeight = true;
         }

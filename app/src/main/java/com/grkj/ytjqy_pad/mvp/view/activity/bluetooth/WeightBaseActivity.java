@@ -134,7 +134,7 @@ public abstract class WeightBaseActivity<T extends BasePresenter> extends BaseAc
         findViewById(R.id.ll_select_blt).setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
-                    btnDevice_Click();
+                btnDevice_Click();
             }
         });
         //清零
@@ -161,8 +161,6 @@ public abstract class WeightBaseActivity<T extends BasePresenter> extends BaseAc
     }
 
 
-
-
     protected void handleReadOnly(boolean isIntercept) {
         et_item17.setEnabled(!isIntercept);
         et_item17.setClickable(!isIntercept);
@@ -178,11 +176,13 @@ public abstract class WeightBaseActivity<T extends BasePresenter> extends BaseAc
             et_item8.setEnabled(false);
             et_item8.setFocusable(false);
             et_item8.clearFocus();
+            et_item8.setHint("地磅获取");
             findViewById(R.id.ll_get_weight).setVisibility(View.VISIBLE);
         } else {
             ll_weight.setVisibility(View.GONE);
             ll_scan.setVisibility(View.GONE);
             iv_jldw.setVisibility(View.VISIBLE);
+            et_item8.setHint("请输入");
         }
     }
 
@@ -225,7 +225,7 @@ public abstract class WeightBaseActivity<T extends BasePresenter> extends BaseAc
             @Override
             public void confirm(BluetoothDevice device) {
 
-                if(!mWeightUtils.isConnect){
+                if (!mWeightUtils.isConnect) {
 //                    mWeightUtils.stopWeight();
                     _device = device;
                     SPUtils.put(mContext, Constants.BLT_CONNECTED_ADDRESS, device.getAddress());
@@ -256,6 +256,7 @@ public abstract class WeightBaseActivity<T extends BasePresenter> extends BaseAc
     public void onResume() {
         super.onResume();
         startWeight();
+
     }
 
     /**
@@ -314,7 +315,7 @@ public abstract class WeightBaseActivity<T extends BasePresenter> extends BaseAc
                 @Override
                 public void onPermissionsDenied(int requestCode, List<String> deniedPermissions) {
                     // 权限被拒绝，可根据需求提示用户或降级处理
-                    PermissionUtils.showSettingDialog(mContext,"蓝牙");
+                    PermissionUtils.showSettingDialog(mContext, "蓝牙");
                     // 可以检查是否勾选“不再询问”，并引导用户去设置页面
                 }
             });

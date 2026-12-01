@@ -228,6 +228,7 @@ public class WeightUtils2 {
 
             @Override
             public void onError(String error) {
+                isConnect = false;
                 Log.e("重量", "获取error");
                 Toast.makeText(mContext,error,Toast.LENGTH_LONG).show();
 
@@ -387,57 +388,7 @@ public class WeightUtils2 {
             KLog.e("点击连接蓝牙");
             scaleHelper.connect(device.getAddress());
         }
-
     }
-
-
-//    //蓝牙秤启动连接线程
-//    public void btnConnect_Click(BluetoothDevice device) {
-//        this._device = device;
-//        KLog.e("蓝牙称已连接");
-//        if (TextUtils.isEmpty(device.getAddress())) {
-//            return;
-//        }
-//
-//
-//        if (_session == null) {
-//            blt_handler = new Handler(Looper.getMainLooper()) {
-//                @Override
-//                public void handleMessage(Message msg) {
-//                    super.handleMessage(msg);
-//                    switch (msg.what) {
-//                        //蓝牙秤实时数据
-//                        case 0:
-//                            Log.e("TAG", "handleMessage: " + msg.obj);
-//                            String weight = (String) msg.obj;
-//                            if (!TextUtils.isEmpty(weight) && _session != null && _session.IsConnect) {
-//                                setBltWeightView(weight);
-//                            }
-//
-//                            SPUtils.put(mContext, "blt_connected_device", GsonUtil.GsonToString(device));
-//
-//                            break;
-//                        //蓝牙连接状态
-//                        case 1:
-//                            if (_session != null && _session.IsConnect && _session.getState() != Thread.State.RUNNABLE) {
-//                                isFirstGetWeight = false;
-//                                _session.start();
-//                            } else {
-//                                KLog.e("蓝牙称连接失败！");
-//                                initBltWeight();
-//                            }
-//                            break;
-//                    }
-//
-//                }
-//            };
-//
-//            _session = WeightBltSession.getInstance();
-//            _session.initData(_device, blt_handler);
-//            _session.connect();
-//        }
-//    }
-
 
     //蓝牙称重控件处理
     public void setBltWeightView(String data) {

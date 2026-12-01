@@ -12,6 +12,8 @@ import android.text.TextUtils;
 import android.util.Log;
 import android.widget.Toast;
 
+import com.grkj.module_hardware.utils.SPUtils;
+
 import java.io.IOException;
 import java.io.InputStream;
 import java.io.OutputStream;
@@ -40,13 +42,15 @@ import java.util.concurrent.atomic.AtomicBoolean;
 public class SppBluetoothScale {
     private static final String TAG = "SppBluetoothScale";
 
-    /** 标准 SPP 服务 UUID */
+    /**
+     * 标准 SPP 服务 UUID
+     */
     private static final UUID SPP_UUID = UUID.fromString("00001101-0000-1000-8000-00805F9B34FB");
 //    private static final UUID SPP_UUID = UUID.fromString("0000fff1-0000-1000-8000-00805F9B34FB");
 
     private final Context context;
-    private  Callback callback;
-    private  Handler mainHandler;
+    private Callback callback;
+    private Handler mainHandler;
     private BluetoothAdapter bluetoothAdapter;
 
     private BluetoothDevice device;
@@ -86,7 +90,9 @@ public class SppBluetoothScale {
 
     public interface Callback {
         void onConnectionStateChange(boolean connected);
+
         void onWeightReceived(float weight, byte[] rawData);
+
         void onError(String error);
     }
 
@@ -99,7 +105,10 @@ public class SppBluetoothScale {
         this.callback = callback;
         this.mainHandler = new Handler(Looper.getMainLooper());
         this.bluetoothAdapter = BluetoothAdapter.getDefaultAdapter();
-        setThrottleInterval(2);
+
+        hasConnectedOnce = (boolean) SPUtils.get(context, "hasConnectedOnce", false);
+
+        setThrottleInterval(1);
     }
 
     public void setDataParser(DataParser parser) {
@@ -156,6 +165,7 @@ public class SppBluetoothScale {
 
     /**
      * 释放所有资源（关闭 Socket、停止读取线程、停止定时查询）
+     *
      * @param notifyDisconnect 是否回调 onConnectionStateChange(false)
      */
     private void closeAndCleanup(boolean notifyDisconnect) {
@@ -184,7 +194,7 @@ public class SppBluetoothScale {
         isConnected = false;
         isFirstData = true;
 
-        if (mainHandler!=null){
+        if (mainHandler != null) {
             // 清除节流任务
             mainHandler.removeCallbacks(throttleRunnable);
         }
@@ -220,7 +230,7 @@ public class SppBluetoothScale {
     public void release() {
         this.callback = null;          // 避免内存泄漏
         disconnect();                  // 断开连接并释放资源
-        if (mainHandler!=null){
+        if (mainHandler != null) {
             mainHandler.removeCallbacksAndMessages(null);
             mainHandler = null;
         }
@@ -243,23 +253,31 @@ public class SppBluetoothScale {
             isConnected = true;
             isFirstData = true;
             hasConnectedOnce = true;
+            SPUtils.put(context, "hasConnectedOnce", true);
+
             postConnectionState(true);
             startReadThread();
             reconnectCount = 0;
         } catch (IOException e) {
             Log.e(TAG, "连接失败", e);
+            reconnect();
 
-            if(hasConnectedOnce && reconnectCount<5 && callback!=null){ //有成功连接记录时，重连5次
-                postError("连接失败，尝试重新连接...");
-                // 清理本次失败产生的资源（不通知断开，因为状态本来就是断开）
-                closeAndCleanup(false);
-                // 调度 1 秒后自动重连
-                scheduleReconnect();
-            }else {
-//                postError("连接失败，请检查是否打开蓝牙地磅！");
-            }
-            reconnectCount ++;
         }
+    }
+
+    private void reconnect() {
+        if (hasConnectedOnce && reconnectCount < 5 && callback != null) { //有成功连接记录时，重连5次
+            postError("连接失败，尝试重新连接...");
+            // 清理本次失败产生的资源（不通知断开，因为状态本来就是断开）
+            closeAndCleanup(false);
+            // 调度 1 秒后自动重连
+            scheduleReconnect();
+            reconnectCount++;
+        } else {
+            reconnectCount = 0;
+            postError("连接失败，请检查是否打开蓝牙地磅！");
+        }
+
     }
 
     /**
@@ -279,6 +297,9 @@ public class SppBluetoothScale {
                     }
                 } catch (IOException e) {
                     Log.e(TAG, "读取数据异常", e);
+
+                    reconnect();
+
 
 //                    postError("读取重量失败，请检查蓝牙表头是否开启！");
 
@@ -400,7 +421,7 @@ public class SppBluetoothScale {
         latestWeight = weight;
         latestRawData = data;
 
-        if (mainHandler!=null){
+        if (mainHandler != null) {
             if (isFirstData) {
                 isFirstData = false;
                 mainHandler.post(() -> {
@@ -433,52 +454,53 @@ public class SppBluetoothScale {
             if (device != null && TextUtils.equals(device.getName(), "WF610A")) {
                 String str = rawString.trim();
 
-                if (str.contains("*8")){ //值不稳定时
+                if (str.contains("*8")) { //值不稳定时
                     str = str.replace("*8", "*0");
                 }
 
-                if (str.contains("*2")){//负数时
+                if (str.contains("*2")) {//负数时
                     str = "0";
                 }
-                if (str.contains("*0")){
-                    if (str.contains("\r")){//有多条数据返回时，取\r前面的的一条数据，并将最后一位0去掉
+                if (str.contains("*0")) {
+                    if (str.contains("\r")) {//有多条数据返回时，取\r前面的的一条数据，并将最后一位0去掉
                         str = str.substring(0, str.indexOf("0\r")).replaceAll("\\D+", "");
                         str = new BigDecimal(str).toString();
-                    }else {
+                    } else {
                         str = str.replaceAll("\\D+", "");
-                        str = str.substring(0,str.length()-1);
+                        str = str.substring(0, str.length() - 1);
                     }
                 }
 
 
-                if (str.length() == 10 && str.contains("+0")){
-                    str = str.substring(1,str.length()-3);
+                if (str.length() == 10 && str.contains("+0")) {
+                    str = str.substring(1, str.length() - 3);
                 }
 
-                if (str.length() == 10){
-                    str = str.substring(1,str.length()-4);
+                if (str.length() == 10) {
+                    str = str.substring(1, str.length() - 4);
                 }
 
                 return Float.parseFloat(str);
-            }else  if (device != null && TextUtils.equals(device.getName(), "BT-YH")) {
+            } else if (device != null && TextUtils.equals(device.getName(), "BT-YH")) {
                 String str = getBetweenEquals(rawString);
                 String reversed = new StringBuilder(str).reverse().toString();
                 return Float.parseFloat(reversed);
-            }else {
+            } else {
                 if (rawString.length() >= 8) {
                     String sub = rawString.substring(1, 8);
                     String reversed = new StringBuilder(sub).reverse().toString();
                     return Float.parseFloat(reversed);
                 }
             }
-        } catch (UnsupportedEncodingException | NumberFormatException | StringIndexOutOfBoundsException e) {
+        } catch (UnsupportedEncodingException | NumberFormatException |
+                 StringIndexOutOfBoundsException e) {
             Log.e(TAG, "默认解析失败", e);
         }
         return -1f;
     }
 
     private void postConnectionState(boolean connected) {
-        if (mainHandler!=null){
+        if (mainHandler != null) {
             mainHandler.post(() -> {
                 if (callback != null) callback.onConnectionStateChange(connected);
             });
@@ -496,7 +518,7 @@ public class SppBluetoothScale {
 
     private void postError(String error) {
 
-        if (mainHandler!=null){
+        if (mainHandler != null) {
             mainHandler.post(() -> {
                 if (callback != null) callback.onError(error);
             });
