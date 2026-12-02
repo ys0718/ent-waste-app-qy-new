@@ -1,7 +1,7 @@
 package com.grkj.ytjqy_pad.mvp.view.activity.bluetooth;
 
 import android.bluetooth.BluetoothAdapter;
-import android.bluetooth.BluetoothDevice;
+import android.content.Intent;
 import android.os.Bundle;
 import android.os.Handler;
 import android.os.Message;
@@ -29,7 +29,6 @@ import com.grkj.ytjqy_pad.utils.common.BluetoothPermissionHelper;
 import com.grkj.ytjqy_pad.utils.common.GsonUtil;
 import com.grkj.ytjqy_pad.utils.common.PermissionUtils;
 import com.grkj.ytjqy_pad.utils.common.SPUtils;
-import com.grkj.ytjqy_pad.utils.view.BltSelectDialog;
 import com.grkj.ytjqy_pad.utils.view.BoldTextView;
 import com.grkj.ytjqy_pad.utils.view.MyLinearLayout;
 import com.socks.library.KLog;
@@ -78,7 +77,6 @@ public abstract class WeightBaseActivity<T extends BasePresenter> extends BaseAc
     protected MyLinearLayout ll_clickable;
 
 
-    private BluetoothDevice _device = null;
     private boolean isFirstGetWeight = true;
 
     protected T mPresenter;
@@ -219,36 +217,7 @@ public abstract class WeightBaseActivity<T extends BasePresenter> extends BaseAc
 
     //选择蓝牙秤设备
     protected void btnDevice_Click() {
-
-        final BltSelectDialog _deviceDialog = new BltSelectDialog(mContext);
-        _deviceDialog.onConfirmListener = new BltSelectDialog.OnConfirmListener() {
-            @Override
-            public void confirm(BluetoothDevice device) {
-
-                if (!mWeightUtils.isConnect) {
-//                    mWeightUtils.stopWeight();
-                    _device = device;
-                    SPUtils.put(mContext, Constants.BLT_CONNECTED_ADDRESS, device.getAddress());
-                    mWeightUtils.btnConnect_Click(_device);
-                }
-
-
-//                PermissionUtils.requestBluetoothPermission(mContext, new PermissionUtils.OnBooleanListener() {
-//                    @Override
-//                    public void onSuccess() {
-//                        mWeightUtils.btnConnect_Click(_device);
-//                    }
-//
-//                    @Override
-//                    public void onCancel() {
-//
-//                    }
-//                });
-                _deviceDialog.dismiss();
-
-            }
-        };
-        _deviceDialog.show();
+        startActivity(new Intent(mContext, BluetoothDeviceListActivity.class));
     }
 
 

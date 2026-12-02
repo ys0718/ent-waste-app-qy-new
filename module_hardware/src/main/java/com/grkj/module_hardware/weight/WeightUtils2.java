@@ -197,16 +197,21 @@ public class WeightUtils2 {
             @Override
             public void onConnectionStateChange(boolean connected) {
                 isConnect = connected;
-                if (connected && scaleHelper!=null) {
-                    KLog.e("已连接");
-                    Toast.makeText(mContext,"蓝牙称已连接！",Toast.LENGTH_LONG).show();
+
+                if (scaleHelper != null) {
+                    if (connected) {
+                        KLog.e("已连接");
+                        Toast.makeText(mContext, "蓝牙称已连接！", Toast.LENGTH_LONG).show();
 //                    scaleHelper.setThrottleInterval(2);
-                    // 连接成功后，开始接收重量
+                        // 连接成功后，开始接收重量
 //                        scaleHelper.startReceivingWeight(SERVICE_UUID, CHARACTERISTIC_UUID, true);
-                } else {
-//                    Toast.makeText(mContext,"蓝牙称已断开！",Toast.LENGTH_LONG).show();
-                    KLog.e("已断开");
+                    } else {
+                        Toast.makeText(mContext, "蓝牙称未连接，请检查是否已被其他设备连接！", Toast.LENGTH_LONG).show();
+//                        KLog.e("已断开");
+                    }
                 }
+
+
             }
 
             @Override
@@ -230,7 +235,7 @@ public class WeightUtils2 {
             public void onError(String error) {
                 isConnect = false;
                 Log.e("重量", "获取error");
-                Toast.makeText(mContext,error,Toast.LENGTH_LONG).show();
+                Toast.makeText(mContext, error, Toast.LENGTH_LONG).show();
 
             }
         });
@@ -240,7 +245,7 @@ public class WeightUtils2 {
                 if (address.equals(device.getAddress())) {
                     isFirstGetWeight = true;
                     _device = device;
-                    KLog.e("正在连接1：" +device.getAddress());
+                    KLog.e("正在连接1：" + device.getAddress());
                     connectBlt(_device.getAddress());
                 }
 
@@ -254,35 +259,15 @@ public class WeightUtils2 {
 //                }
             }
         } else if (!TextUtils.isEmpty(xshqMac)) {
-            KLog.e("正在连接3：" +xshqMac);
+            KLog.e("正在连接3：" + xshqMac);
             connectBlt(xshqMac);
         } else {
             scanBlt();
         }
 
 
-
     }
 
-    /**
-     * 判断设备
-     */
-    private boolean isT2Device() {
-        boolean isDevice = false;
-        String resolution = getDeviceResolution(mContext);
-        //根据当前3款手持终端设备分辨率判断
-        //手持设备设置中显示大小不为标准时 高度数值有所不同，宽度数值保持为720 T1/i6310/8876WB
-        String[] devicesList = {"720*1424"};
-
-        for (String s : devicesList) {
-            if (s.equals(resolution)) {
-                isDevice = true;
-                break;
-            }
-        }
-
-        return isDevice;
-    }
 
     /**
      * 获取屏幕分辨率
@@ -334,7 +319,7 @@ public class WeightUtils2 {
     private void connectBlt(String mac) {
 
         SPUtils.put(mContext, HexUtil.WEIGHT_MAC, mac);
-        if(scaleHelper!=null){
+        if (scaleHelper != null) {
             scaleHelper.connect(mac);
         }
     }
@@ -384,7 +369,7 @@ public class WeightUtils2 {
             return;
         }
 
-        if(scaleHelper!=null && !scaleHelper.isConnected()){
+        if (scaleHelper != null && !scaleHelper.isConnected()) {
             KLog.e("点击连接蓝牙");
             scaleHelper.connect(device.getAddress());
         }
@@ -701,7 +686,7 @@ public class WeightUtils2 {
             BleManager.getInstance().disconnect(weightBle);
         }
 
-        if(scaleHelper!=null){
+        if (scaleHelper != null) {
             scaleHelper.release();
             scaleHelper = null;
         }

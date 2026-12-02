@@ -1,6 +1,7 @@
 package com.grkj.ytjqy_pad.utils.common;
 
 import android.content.Context;
+import android.text.TextUtils;
 import android.widget.LinearLayout;
 import android.widget.TextView;
 import android.widget.Toast;
@@ -38,79 +39,13 @@ public class ToastUtil {
         showToast(context, context.getString(resId), gravity, offX, offY);
     }
 
-//    public static void showToast(Context context, String s) {
-//        if (toast == null) {
-//            toast = Toast.makeText(context, s, Toast.LENGTH_LONG);
-//            controlToastTime(toast,DURATION);
-//            LinearLayout linearLayout = (LinearLayout) toast.getView();
-//            TextView messageTextView = (TextView) linearLayout.getChildAt(0);
-//            messageTextView.setTextSize(15);
-//            messageTextView.setPadding(7, 5, 7, 5);
-//            toast.show();
-//            oneTime = System.currentTimeMillis();
-//        } else {
-//            twoTime = System.currentTimeMillis();
-//            if (s.equals(oldMsg)) {
-//                if (twoTime - oneTime > DURATION) {
-//                    toast.setText(s);
-//                    toast.show();
-//                    oneTime = twoTime;
-//                }
-//            } else {
-//                oneTime = System.currentTimeMillis();
-//                oldMsg = s;
-//                toast.setText(s);
-//                toast.show();
-//            }
-//
-//        }
-//
-//    }
 
     public static void showToast(Context context,String s){
-//        if (toast == null) {
-//            toast = new Toast(context);
-//            toast = Toast.makeText(context,s,Toast.LENGTH_LONG);
-//            LinearLayout linearLayout = (LinearLayout) toast.getView();
-//            TextView messageTextView = (TextView) linearLayout.getChildAt(0);
-//            messageTextView.setTextSize(15);
-//            messageTextView.setPadding(7,5,7,5);
-//        } else {
-//            toast.cancel();//关闭当前的toast
-//            toast = new Toast(context);
-//            toast = Toast.makeText(context,s,Toast.LENGTH_LONG);
-//            LinearLayout linearLayout = (LinearLayout) toast.getView();
-//            TextView messageTextView = (TextView) linearLayout.getChildAt(0);
-//            messageTextView.setTextSize(15);
-//            messageTextView.setPadding(7,5,7,5);
-//        }
-//        toast.show();
-
+        if (TextUtils.isEmpty(s)) return;
         Toaster.setStyle(new WhiteToastStyle());
         Toaster.showLong(s);
     }
 
-
-    public static void showTestToast(Context context,String s){
-        if (toast == null) {
-            toast = new Toast(context);
-            toast = Toast.makeText(context,s,Toast.LENGTH_LONG);
-            LinearLayout linearLayout = (LinearLayout) toast.getView();
-            TextView messageTextView = (TextView) linearLayout.getChildAt(0);
-            messageTextView.setTextSize(15);
-            messageTextView.setPadding(7,5,7,5);
-        } else {
-            toast.cancel();//关闭当前的toast
-            toast = new Toast(context);
-            toast = Toast.makeText(context,s,Toast.LENGTH_LONG);
-            LinearLayout linearLayout = (LinearLayout) toast.getView();
-            TextView messageTextView = (TextView) linearLayout.getChildAt(0);
-            messageTextView.setTextSize(15);
-            messageTextView.setPadding(7,5,7,5);
-        }
-        controlToastTime(toast,100000);
-        toast.show();
-    }
 
 
     /**

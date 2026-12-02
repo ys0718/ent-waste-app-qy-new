@@ -499,6 +499,36 @@
 
                     </LinearLayout>
 
+                    <LinearLayout
+                        android:orientation="horizontal"
+                        android:layout_width="match_parent"
+                        android:layout_marginVertical="@dimen/x8"
+                        android:layout_height="wrap_content">
+
+                        <com.grkj.ytjqy_pad.utils.view.SSZHTextView
+                            android:id="@+id/tv_zyzl"
+                            android:layout_weight="1"
+                            style="@style/Font12Style"
+                            android:textColor="@color/colorPrimary"
+                            android:layout_width="0dp"
+                            android:gravity="center|left"
+                            android:text="转移总量：0吨" />
+
+
+                        <com.grkj.ytjqy_pad.utils.view.SSZHTextView
+                            android:id="@+id/tv_jszl"
+                            style="@style/Font12Style"
+                            android:layout_weight="1"
+                            android:layout_width="wrap_content"
+                            android:textColor="@color/color_font_red"
+                            android:gravity="center|right"
+                            android:text="接受总量：0吨" />
+
+                    </LinearLayout>
+
+
+
+
                     <!-- 转移批次号表头 -->
                     <LinearLayout
                         android:layout_width="match_parent"

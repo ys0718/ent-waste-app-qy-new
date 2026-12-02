@@ -22,6 +22,8 @@ import com.grkj.ytjqy_pad.utils.common.ToastUtil;
 import com.grkj.ytjqy_pad.utils.popwindow.SelectPopupWindow;
 import com.grkj.ytjqy_pad.utils.popwindow.SelectPopupWindowBean;
 import com.grkj.ytjqy_pad.utils.view.MyLinearLayout;
+import com.grkj.ytjqy_pad.utils.view.QCTJTextView;
+import com.grkj.ytjqy_pad.utils.view.SSZHTextView;
 
 import java.math.BigDecimal;
 import java.util.ArrayList;
@@ -93,6 +95,14 @@ public class ZyldFwxxAddActivity extends BaseActivity<ZyldFwxxAddPresenter> impl
     //包装方式简述
     @BindView(R.id.et_item_bzfsjs)
     EditText et_item_bzfsjs;
+
+    //转移总量
+    @BindView(R.id.tv_zyzl)
+    SSZHTextView tv_zyzl;
+
+    //接受总量
+    @BindView(R.id.tv_jszl)
+    SSZHTextView tv_jszl;
 
     //转移批次号列表
     @BindView(R.id.ll_pch_list)
@@ -357,6 +367,10 @@ public class ZyldFwxxAddActivity extends BaseActivity<ZyldFwxxAddPresenter> impl
     private void fillPchView() {
         ll_pch_list.removeAllViews();
 
+        String zyzl = "0.0";//转移总量
+        String sjzl = "0.0";//接受总量
+
+
         for (int i = 0; i < mPchList.size(); i++) {
             final GfWxfwZyldFwxxPch bean = mPchList.get(i);
 
@@ -418,7 +432,19 @@ public class ZyldFwxxAddActivity extends BaseActivity<ZyldFwxxAddPresenter> impl
             });
 
             ll_pch_list.addView(itemView);
+
+            if (!TextUtils.isEmpty(bean.zysl)) {
+                zyzl = new BigDecimal(zyzl).add(new BigDecimal(Constants.kgToTon(bean.jldw, bean.zysl))).toString();
+            }
+
+            if (!TextUtils.isEmpty(bean.jssl)){
+                sjzl = new BigDecimal(sjzl).add(new BigDecimal(Constants.kgToTon(bean.jldw, bean.jssl))).toString();
+            }
         }
+
+        tv_zyzl.setText("转移总量：" + zyzl + " 吨");
+        tv_jszl.setText("接受总量：" + sjzl + " 吨");
+
     }
 
 

@@ -312,6 +312,41 @@
                         android:layout_weight="1"
                         android:orientation="horizontal">
 
+                        <RelativeLayout
+                            android:id="@+id/rl_menu5"
+                            android:layout_width="0dp"
+                            android:layout_height="match_parent"
+                            android:layout_margin="@dimen/x10"
+                            android:layout_weight="1"
+                            android:background="@mipmap/bg_setting_men2"
+                            android:gravity="center"
+                            android:orientation="vertical"
+                            android:padding="@dimen/x10">
+
+                            <ImageView
+                                android:layout_width="@dimen/x28"
+                                android:layout_height="@dimen/x28"
+                                android:layout_centerHorizontal="true"
+                                android:layout_marginTop="@dimen/x10"
+                                android:src="@drawable/ic_bluetooth" />
+
+                            <TextView
+                                style="@style/Font20Style"
+                                android:layout_centerHorizontal="true"
+                                android:layout_marginTop="@dimen/x45"
+                                android:text="蓝牙"
+                                android:textSize="@dimen/x18" />
+
+                            <TextView
+                                style="@style/Font10Style"
+                                android:layout_centerHorizontal="true"
+                                android:layout_marginTop="@dimen/x70"
+                                android:gravity="left"
+                                android:text="BLUETOOTH" />
+
+
+                        </RelativeLayout>
+
 
                         <RelativeLayout
                             android:id="@+id/rl_menu1"
@@ -336,13 +371,14 @@
                                 android:layout_centerHorizontal="true"
                                 android:layout_marginTop="@dimen/x45"
                                 android:text="修改密码"
-                                android:textSize="@dimen/x18" />
+                                android:textSize="@dimen/x15" />
 
                             <TextView
                                 style="@style/Font10Style"
                                 android:layout_centerHorizontal="true"
                                 android:layout_marginTop="@dimen/x70"
                                 android:gravity="left"
+                                android:textSize="@dimen/x10"
                                 android:text="UPDATE PAW" />
 
 
@@ -383,6 +419,8 @@
 
 
                         </RelativeLayout>
+
+
 
 
                     </LinearLayout>

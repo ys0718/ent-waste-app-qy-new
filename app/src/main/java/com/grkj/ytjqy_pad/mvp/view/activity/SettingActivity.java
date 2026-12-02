@@ -12,6 +12,7 @@ import com.grkj.ytjqy_pad.gather.Constants;
 import com.grkj.ytjqy_pad.mvp.model.PrinterTypeBean;
 import com.grkj.ytjqy_pad.mvp.model.UserBean;
 import com.grkj.ytjqy_pad.mvp.presenter.SettingPresenter;
+import com.grkj.ytjqy_pad.mvp.view.activity.bluetooth.BluetoothDeviceListActivity;
 import com.grkj.ytjqy_pad.utils.common.GsonUtil;
 import com.grkj.ytjqy_pad.utils.common.SPUtils;
 import com.grkj.ytjqy_pad.utils.common.ToastUtil;
@@ -98,7 +99,7 @@ public class SettingActivity extends BaseActivity<SettingPresenter> implements S
     }
 
 
-    @OnClick({R.id.ll_old,R.id.ll_new,R.id.rl_menu1,R.id.rl_menu2,R.id.rl_menu3,R.id.rl_menu4,R.id.ll_back})
+    @OnClick({R.id.ll_old,R.id.ll_new,R.id.rl_menu1,R.id.rl_menu2,R.id.rl_menu3,R.id.rl_menu4,R.id.rl_menu5,R.id.ll_back})
     public void onViewClicked(View view){
         switch (view.getId()) {
 
@@ -137,6 +138,11 @@ public class SettingActivity extends BaseActivity<SettingPresenter> implements S
                 App.getInstance().exitLiveApp();
                 System.exit(0);
 //                startActivity(new Intent(mContext, SettingActivity.class));
+                break;
+
+            // 蓝牙连接
+            case R.id.rl_menu5:
+                startActivity(new Intent(mContext, BluetoothDeviceListActivity.class));
                 break;
 
             // 返回

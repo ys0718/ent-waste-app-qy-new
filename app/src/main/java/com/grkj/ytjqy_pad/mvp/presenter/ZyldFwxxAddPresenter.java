@@ -208,7 +208,9 @@ public class ZyldFwxxAddPresenter extends RxPresenter<ZyldFwxxAddPresenter.View>
             }
         }, mContext));
     }
-
+    /**
+     * 获取批次号列表
+     * */
     public void getCphList(String id) {
         Map<String, String> params = new HashMap<>();
         params.put("childid", id);
