@@ -335,45 +335,45 @@
 
     </android.support.v7.widget.CardView>
 
-<!--    <android.support.v7.widget.CardView-->
-<!--        android:layout_width="match_parent"-->
-<!--        android:layout_height="wrap_content"-->
-<!--        android:layout_marginHorizontal="@dimen/x30"-->
-<!--        app:cardCornerRadius="@dimen/x10">-->
+    <android.support.v7.widget.CardView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginHorizontal="@dimen/x30"
+        app:cardCornerRadius="@dimen/x10">
 
-<!--        <LinearLayout-->
-<!--            android:id="@+id/rl_menu5"-->
-<!--            android:layout_width="match_parent"-->
-<!--            android:layout_height="wrap_content"-->
-<!--            android:gravity="center|left"-->
-<!--            android:orientation="horizontal"-->
-<!--            android:padding="@dimen/x10">-->
-
-
-<!--            <ImageView-->
-<!--                android:layout_width="@dimen/x40"-->
-<!--                android:layout_height="@dimen/x40"-->
-<!--                android:layout_marginHorizontal="@dimen/x10"-->
-<!--                android:src="@drawable/ic_bluetooth_styled" />-->
-
-<!--            <TextView-->
-<!--                style="@style/Font18Style"-->
-<!--                android:layout_weight="1"-->
-<!--                android:text="蓝牙连接"-->
-<!--                android:textColor="@color/colorFontA" />-->
+        <LinearLayout
+            android:id="@+id/rl_menu5"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center|left"
+            android:orientation="horizontal"
+            android:padding="@dimen/x10">
 
 
-<!--            <ImageView-->
-<!--                android:layout_width="@dimen/x24"-->
-<!--                android:layout_height="@dimen/x24"-->
-<!--                android:layout_marginHorizontal="@dimen/x10"-->
-<!--                android:src="@mipmap/ic_more" />-->
+            <ImageView
+                android:layout_width="@dimen/x40"
+                android:layout_height="@dimen/x40"
+                android:layout_marginHorizontal="@dimen/x10"
+                android:src="@drawable/ic_bluetooth_styled" />
+
+            <TextView
+                style="@style/Font18Style"
+                android:layout_weight="1"
+                android:text="蓝牙连接"
+                android:textColor="@color/colorFontA" />
 
 
-<!--        </LinearLayout>-->
+            <ImageView
+                android:layout_width="@dimen/x24"
+                android:layout_height="@dimen/x24"
+                android:layout_marginHorizontal="@dimen/x10"
+                android:src="@mipmap/ic_more" />
 
 
-<!--    </android.support.v7.widget.CardView>-->
+        </LinearLayout>
+
+
+    </android.support.v7.widget.CardView>
 
 
     <android.support.v7.widget.CardView
