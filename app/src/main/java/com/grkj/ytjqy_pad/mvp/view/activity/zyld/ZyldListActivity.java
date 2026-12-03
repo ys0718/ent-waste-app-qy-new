@@ -100,7 +100,6 @@ public class ZyldListActivity extends BaseActivity<ZyldListPresenter> implements
     protected void initLandscapeView(){
         super.initLandscapeView();
         initTop();
-        findViewById(R.id.tv_title2).setVisibility(View.INVISIBLE);
         mRecyclerView.setLayoutManager(new GridLayoutManager(mContext,3));
     }
 
@@ -110,7 +109,6 @@ public class ZyldListActivity extends BaseActivity<ZyldListPresenter> implements
         super.initPortraitView();
         initTopToolbar("转移联单");
 
-        findViewById(R.id.tv_title2).setVisibility(View.GONE);
         ((TextView)findViewById(R.id.tv_left_bottom2)).setText("转移联单");
         ((TextView)findViewById(R.id.tv_left_bottom)).setVisibility(View.GONE);
 

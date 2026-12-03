@@ -51,43 +51,171 @@
             <TextView
                 android:id="@+id/tv_title"
                 style="@style/Font15Style"
-                android:layout_height="match_parent"
                 android:padding="0dp"
                 android:text="转移联单" />
 
-            <TextView
-                android:id="@+id/tv_title2"
-                style="@style/Font10Style"
-                android:layout_marginLeft="@dimen/x10"
-                android:visibility="invisible"
+
+            <LinearLayout
+                android:layout_width="0dp"
                 android:layout_weight="1"
-                android:text="（只展示当天数据）" />
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:paddingHorizontal="@dimen/x10">
+
+                <RelativeLayout
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:id="@+id/ll_actid"
+                    android:layout_marginRight="@dimen/x10"
+                    android:layout_gravity="center"
+                    android:visibility="gone"
+                    android:background="@mipmap/bg_edittext"
+                    android:gravity="left|center">
+
+                    <EditText
+                        android:id="@+id/et_item_actid"
+                        style="@style/EditTextStyle3"
+                        android:layout_width="match_parent"
+                        android:layout_marginHorizontal="0dp"
+                        android:gravity="center"
+                        android:layout_gravity="center"
+                        android:background="@null"
+                        android:focusableInTouchMode="false"
+                        android:hint="请选择联单节点状态" />
+
+                    <ImageView
+                        android:layout_width="@dimen/x12"
+                        android:layout_height="@dimen/x12"
+                        android:layout_alignParentRight="true"
+                        android:layout_centerVertical="true"
+                        android:layout_marginHorizontal="@dimen/x10"
+                        android:clickable="false"
+                        android:src="@mipmap/ic_click_down" />
+
+                </RelativeLayout>
+
+
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_weight="1"
+                    android:layout_height="wrap_content"
+                    android:layout_marginHorizontal="@dimen/x5"
+                    android:background="@mipmap/bg_edittext"
+                    android:layout_gravity="center"
+                    android:gravity="left|center">
+
+                    <EditText
+                        android:id="@+id/et_item_jsdwmc"
+                        style="@style/EditTextStyle3"
+                        android:gravity="start"
+                        android:layout_marginHorizontal="0dp"
+                        android:layout_width="match_parent"
+                        android:padding="@dimen/x5"
+                        android:layout_gravity="center"
+                        android:hint="输入接收单位名称"
+                        android:background="@null" />
+
+
+                </LinearLayout>
+
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_weight="1"
+                    android:layout_height="wrap_content"
+                    android:layout_marginHorizontal="@dimen/x5"
+                    android:background="@mipmap/bg_edittext"
+                    android:gravity="left|center">
+
+
+                    <EditText
+                        android:id="@+id/et_item_ycdwmc"
+                        style="@style/EditTextStyle3"
+                        android:layout_width="match_parent"
+                        android:layout_gravity="center"
+                        android:layout_marginHorizontal="0dp"
+                        android:padding="@dimen/x5"
+                        android:gravity="start"
+                        android:hint="输入移出单位名称"
+                        android:background="@null" />
+
+                </LinearLayout>
+
+            </LinearLayout>
+
+            <LinearLayout
+                android:id="@+id/ll_clear_click"
+                android:layout_width="wrap_content"
+                android:layout_height="@dimen/x28"
+                android:background="@drawable/button_style_gray"
+                android:gravity="center">
+
+                <ImageView
+                    android:layout_width="@dimen/x12"
+                    android:layout_height="@dimen/x12"
+                    android:layout_margin="@dimen/x10"
+                    android:src="@mipmap/ic_delete_white" />
+
+                <TextView
+                    style="@style/BtnFontStyle"
+                    android:layout_marginRight="@dimen/x10"
+                    android:text="清空" />
+
+
+
+            </LinearLayout>
+
+
+            <LinearLayout
+                android:id="@+id/ll_search_click"
+                android:layout_width="wrap_content"
+                android:layout_height="@dimen/x28"
+                android:layout_marginHorizontal="@dimen/x10"
+                android:background="@drawable/button_style_primary"
+                android:gravity="center">
+
+                <ImageView
+                    android:layout_width="@dimen/x12"
+                    android:layout_height="@dimen/x12"
+                    android:layout_margin="@dimen/x10"
+                    android:src="@mipmap/ic_search" />
+
+                <TextView
+                    style="@style/BtnFontStyle"
+                    android:textSize="@dimen/x15"
+                    android:layout_marginRight="@dimen/x10"
+                    android:text="搜索" />
+
+
+
+            </LinearLayout>
 
 
             <LinearLayout
                 android:id="@+id/ll_add"
                 android:layout_width="wrap_content"
                 android:layout_height="@dimen/x28"
-                android:layout_marginRight="@dimen/x15"
-                android:background="@drawable/button_style2"
-                android:gravity="center"
-                android:orientation="horizontal">
+                android:layout_marginRight="@dimen/x10"
+                android:background="@drawable/button_style_green"
+                android:gravity="center">
 
                 <ImageView
                     android:id="@+id/iv_right1"
                     android:layout_width="@dimen/x12"
                     android:layout_height="@dimen/x12"
+                    android:layout_margin="@dimen/x10"
                     android:src="@mipmap/ic_add" />
 
                 <TextView
                     android:id="@+id/tv_right1"
                     style="@style/BtnFontStyle"
-                    android:layout_marginLeft="@dimen/x5"
-                    android:padding="0dp"
+                    android:textSize="@dimen/x15"
+                    android:layout_marginRight="@dimen/x10"
                     android:text="新增" />
 
 
+
             </LinearLayout>
+
 
 
 

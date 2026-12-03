@@ -61,7 +61,8 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_marginHorizontal="@dimen/x40"
-                    android:layout_marginVertical="@dimen/x20"
+                    android:layout_marginTop="@dimen/x20"
+                    android:layout_marginBottom="@dimen/x10"
                     android:background="@android:color/transparent"
                     android:gravity="center"
                     android:orientation="horizontal">

@@ -57,6 +57,35 @@
 
 <!--            </LinearLayout>-->
 
+
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_weight="1"
+                android:id="@+id/ll_fwxxmc"
+                android:layout_height="@dimen/x52"
+                android:layout_marginRight="@dimen/x15"
+                android:background="@mipmap/bg_edittext"
+                android:visibility="gone"
+                android:layout_gravity="start"
+                android:gravity="left|center">
+
+                <EditText
+                    android:id="@+id/et_fwxxmc"
+                    style="@style/EditTextStyle3"
+                    android:gravity="start"
+                    android:layout_marginHorizontal="0dp"
+                    android:layout_width="match_parent"
+                    android:textSize="@dimen/x15"
+                    android:padding="@dimen/x5"
+                    android:layout_gravity="center"
+                    android:hint="输入废物详细名称"
+                    android:background="@null" />
+
+
+            </LinearLayout>
+
+
+
             <com.grkj.ytjqy_pad.utils.view.InputSelectView
                 android:id="@+id/isv_fwxxmc"
                 android:layout_width="0dp"

@@ -135,6 +135,7 @@ public class JytzLyczListActivity extends BaseActivity<JytzInputListPresenter> i
     protected void initLandscapeView() {
         super.initLandscapeView();
         initTop();
+        findViewById(R.id.tv_title2).setVisibility(View.INVISIBLE);
         mRecyclerView.setLayoutManager(new GridLayoutManager(mContext, 3));
     }
 

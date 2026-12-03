@@ -3,11 +3,15 @@
     android:id="@+id/mLayout"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@mipmap/bg_login"
     android:gravity="center_horizontal"
+    android:background="@mipmap/bg_login"
     android:orientation="vertical">
 
-    <include layout="@layout/view_toolbar_new" />
+
+    <include layout="@layout/view_toolbar" android:visibility="gone"/>
+
+    <include
+        layout="@layout/view_toolbar_new"/>
 
     <LinearLayout
         android:layout_width="match_parent"
@@ -74,135 +78,308 @@
                 android:padding="@dimen/x10">
 
 
-                <LinearLayout style="@style/FormLayoutStyle_P">
+                <com.grkj.ytjqy_pad.utils.view.MyLinearLayout
+                    android:id="@+id/ll_fwxx"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical">
 
-                    <LinearLayout style="@style/FormLayoutStyle_C">
+                    <LinearLayout style="@style/FormLayoutStyle_P">
 
-                        <TextView
-                            style="@style/FormTitleStyle"
-                            android:text="@string/str_fwxx_item0" />
+                        <LinearLayout style="@style/FormLayoutStyle_C">
 
-                        <RelativeLayout
-                            android:layout_width="match_parent"
-                            android:layout_height="wrap_content"
-                            android:background="@mipmap/bg_edittext"
-                            android:gravity="left|center">
+                            <TextView
+                                style="@style/FormTitleStyle"
+                                android:text="@string/str_fwxx_item0" />
 
-                            <EditText
-                                android:id="@+id/et_item_fwxx"
-                                style="@style/EditTextStyle3"
+                            <RelativeLayout
                                 android:layout_width="match_parent"
-                                android:layout_gravity="center"
-                                android:background="@null"
-                                android:focusableInTouchMode="false"
-                                android:hint="@string/str_fwxx_hint0" />
+                                android:layout_height="wrap_content"
+                                android:background="@mipmap/bg_edittext"
+                                android:gravity="left|center">
 
-                            <ImageView
-                                android:layout_width="@dimen/x12"
-                                android:layout_height="@dimen/x12"
-                                android:layout_alignParentRight="true"
-                                android:layout_centerVertical="true"
-                                android:layout_marginHorizontal="@dimen/x10"
-                                android:clickable="false"
-                                android:src="@mipmap/ic_click_down" />
+                                <EditText
+                                    android:id="@+id/et_item_fwxx"
+                                    style="@style/EditTextStyle3"
+                                    android:layout_width="match_parent"
+                                    android:layout_gravity="center"
+                                    android:background="@null"
+                                    android:focusableInTouchMode="false"
+                                    android:hint="@string/str_fwxx_hint0" />
 
-                        </RelativeLayout>
+                                <ImageView
+                                    android:layout_width="@dimen/x12"
+                                    android:layout_height="@dimen/x12"
+                                    android:layout_alignParentRight="true"
+                                    android:layout_centerVertical="true"
+                                    android:layout_marginHorizontal="@dimen/x10"
+                                    android:clickable="false"
+                                    android:src="@mipmap/ic_click_down" />
 
-                    </LinearLayout>
+                            </RelativeLayout>
 
-                    <LinearLayout style="@style/FormLayoutStyle_C">
+                        </LinearLayout>
 
-                        <TextView
-                            style="@style/FormTitleStyle"
-                            android:text="@string/str_fwxx_item1" />
+                        <LinearLayout style="@style/FormLayoutStyle_C">
 
-                        <LinearLayout
-                            android:layout_width="match_parent"
-                            android:layout_height="wrap_content"
-                            android:background="@mipmap/bg_edittext_disable"
-                            android:gravity="left|center">
+                            <TextView
+                                style="@style/FormTitleStyle"
+                                android:text="@string/str_fwxx_item1" />
 
-                            <EditText
-                                android:id="@+id/et_item_fwdm"
-                                style="@style/EditTextStyle3"
+                            <LinearLayout
                                 android:layout_width="match_parent"
-                                android:layout_gravity="center"
-                                android:background="@null"
-                                android:enabled="false"
-                                android:hint="自动回填" />
+                                android:layout_height="wrap_content"
+                                android:background="@mipmap/bg_edittext_disable"
+                                android:gravity="left|center">
+
+                                <EditText
+                                    android:id="@+id/et_item_fwdm"
+                                    style="@style/EditTextStyle3"
+                                    android:layout_width="match_parent"
+                                    android:layout_gravity="center"
+                                    android:background="@null"
+                                    android:enabled="false"
+                                    android:hint="自动回填" />
+
+                            </LinearLayout>
 
                         </LinearLayout>
 
                     </LinearLayout>
 
-                </LinearLayout>
 
+                    <LinearLayout style="@style/FormLayoutStyle_P">
 
-                <LinearLayout style="@style/FormLayoutStyle_P">
+                        <LinearLayout style="@style/FormLayoutStyle_C">
 
-                    <LinearLayout style="@style/FormLayoutStyle_C">
+                            <TextView
+                                style="@style/FormTitleStyle"
+                                android:text="@string/str_fwxx_item2" />
 
-                        <TextView
-                            style="@style/FormTitleStyle"
-                            android:text="@string/str_fwxx_item2" />
-
-                        <LinearLayout
-                            android:layout_width="match_parent"
-                            android:layout_height="wrap_content"
-                            android:background="@mipmap/bg_edittext_disable"
-                            android:gravity="left|center">
-
-                            <EditText
-                                android:id="@+id/et_item_fwmc"
-                                style="@style/EditTextStyle3"
+                            <LinearLayout
                                 android:layout_width="match_parent"
-                                android:layout_gravity="center"
-                                android:background="@null"
-                                android:enabled="false"
-                                android:hint="自动回填" />
+                                android:layout_height="wrap_content"
+                                android:background="@mipmap/bg_edittext_disable"
+                                android:gravity="left|center">
+
+                                <EditText
+                                    android:id="@+id/et_item_fwmc"
+                                    style="@style/EditTextStyle3"
+                                    android:layout_width="match_parent"
+                                    android:layout_gravity="center"
+                                    android:background="@null"
+                                    android:enabled="false"
+                                    android:hint="自动回填" />
+
+                            </LinearLayout>
+
+                        </LinearLayout>
+
+                        <LinearLayout style="@style/FormLayoutStyle_C">
+
+                            <TextView
+                                style="@style/FormTitleStyle"
+                                android:text="@string/str_fwxx_item3" />
+
+                            <LinearLayout
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:background="@mipmap/bg_edittext_disable"
+                                android:gravity="left|center">
+
+                                <EditText
+                                    android:id="@+id/et_item_lyczfs"
+                                    style="@style/EditTextStyle3"
+                                    android:layout_width="match_parent"
+                                    android:layout_gravity="center"
+                                    android:background="@null"
+                                    android:enabled="false"
+                                    android:hint="自动回填" />
+
+                            </LinearLayout>
 
                         </LinearLayout>
 
                     </LinearLayout>
 
-                    <LinearLayout style="@style/FormLayoutStyle_C">
 
-                        <TextView
-                            style="@style/FormTitleStyle"
-                            android:text="@string/str_fwxx_item3" />
+                    <LinearLayout style="@style/FormLayoutStyle_P"
+                        android:id="@+id/ll_xnbq"
+                        android:visibility="gone"
+                        >
 
-                        <LinearLayout
-                            android:layout_width="match_parent"
-                            android:layout_height="wrap_content"
-                            android:background="@mipmap/bg_edittext_disable"
-                            android:gravity="left|center">
+                        <LinearLayout style="@style/FormLayoutStyle_C">
 
-                            <EditText
-                                android:id="@+id/et_item_lyczfs"
-                                style="@style/EditTextStyle3"
+                            <TextView
+                                style="@style/FormTitleStyle"
+                                android:text="@string/str_fwxx_item8" />
+
+                            <RelativeLayout
                                 android:layout_width="match_parent"
-                                android:layout_gravity="center"
-                                android:background="@null"
-                                android:enabled="false"
-                                android:hint="自动回填" />
+                                android:layout_height="wrap_content"
+                                android:background="@mipmap/bg_edittext"
+                                android:gravity="left|center">
+
+                                <EditText
+                                    android:id="@+id/et_item_zcsstybh"
+                                    style="@style/EditTextStyle3"
+                                    android:layout_width="match_parent"
+                                    android:layout_gravity="center"
+                                    android:background="@null"
+                                    android:focusableInTouchMode="false"
+                                    android:hint="@string/str_fwxx_hint4" />
+
+                                <ImageView
+                                    android:layout_width="@dimen/x12"
+                                    android:layout_height="@dimen/x12"
+                                    android:layout_alignParentRight="true"
+                                    android:layout_centerVertical="true"
+                                    android:layout_marginHorizontal="@dimen/x10"
+                                    android:clickable="false"
+                                    android:src="@mipmap/ic_click_down" />
+
+                            </RelativeLayout>
+
+                        </LinearLayout>
+
+
+                        <LinearLayout style="@style/FormLayoutStyle_C">
+
+                            <TextView
+                                style="@style/FormTitleStyle"
+                                android:text="@string/str_fwxx_item7" />
+
+                            <LinearLayout
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:background="@mipmap/bg_edittext"
+                                android:gravity="left|center">
+
+                                <EditText
+                                    android:id="@+id/et_item_zyl"
+                                    style="@style/EditTextStyle3"
+                                    android:layout_width="match_parent"
+                                    android:layout_gravity="center"
+                                    android:background="@null"
+                                    android:inputType="numberDecimal"
+                                    android:text="0" />
+
+                            </LinearLayout>
 
                         </LinearLayout>
 
                     </LinearLayout>
 
-                </LinearLayout>
+
+                    <LinearLayout style="@style/FormLayoutStyle_P">
+
+                        <LinearLayout style="@style/FormLayoutStyle_C">
+
+                            <TextView
+                                style="@style/FormTitleStyle"
+                                android:text="@string/str_fwxx_item4" />
+
+                            <LinearLayout
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:background="@mipmap/bg_edittext_disable"
+                                android:gravity="left|center">
+
+                                <EditText
+                                    android:id="@+id/et_item_cfxxtybh"
+                                    style="@style/EditTextStyle3"
+                                    android:layout_width="match_parent"
+                                    android:layout_gravity="center"
+                                    android:background="@null"
+                                    android:enabled="false"
+                                    android:hint="自动回填" />
+
+                            </LinearLayout>
+
+                        </LinearLayout>
+
+
+
+                        <LinearLayout style="@style/FormLayoutStyle_C">
+
+                            <TextView
+                                style="@style/FormTitleStyle"
+                                android:text="@string/str_fwxx_item5" />
+
+                            <RelativeLayout
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:background="@mipmap/bg_edittext"
+                                android:gravity="left|center">
+
+                                <EditText
+                                    android:id="@+id/et_item_bzfs"
+                                    style="@style/EditTextStyle3"
+                                    android:layout_width="match_parent"
+                                    android:layout_gravity="center"
+                                    android:background="@null"
+                                    android:focusableInTouchMode="false"
+                                    android:hint="@string/str_fwxx_hint1" />
+
+                                <ImageView
+                                    android:layout_width="@dimen/x12"
+                                    android:layout_height="@dimen/x12"
+                                    android:layout_alignParentRight="true"
+                                    android:layout_centerVertical="true"
+                                    android:layout_marginHorizontal="@dimen/x10"
+                                    android:clickable="false"
+                                    android:src="@mipmap/ic_click_down" />
+
+                            </RelativeLayout>
+
+                        </LinearLayout>
+
+                    </LinearLayout>
+
+
+                    <LinearLayout style="@style/FormLayoutStyle_P">
+
+                        <LinearLayout style="@style/FormLayoutStyle_C">
+
+                            <TextView
+                                style="@style/FormTitleStyle"
+                                android:text="@string/str_fwxx_item6" />
+
+                            <LinearLayout
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:background="@mipmap/bg_edittext"
+                                android:gravity="left|center">
+
+                                <EditText
+                                    android:id="@+id/et_item_bzfsjs"
+                                    style="@style/EditTextStyle3"
+                                    android:layout_width="match_parent"
+                                    android:layout_gravity="center"
+                                    android:background="@null"
+                                    android:hint="@string/common_input_tips" />
+
+                            </LinearLayout>
+
+                        </LinearLayout>
+
+                    </LinearLayout>
+
+
+                </com.grkj.ytjqy_pad.utils.view.MyLinearLayout>
 
 
                 <LinearLayout style="@style/FormLayoutStyle_P"
-                    android:id="@+id/ll_xnbq"
                     android:visibility="gone"
+                    android:id="@+id/ll_dbld"
                     >
 
                     <LinearLayout style="@style/FormLayoutStyle_C">
 
                         <TextView
                             style="@style/FormTitleStyle"
-                            android:text="@string/str_fwxx_item8" />
+                            android:text="@string/str_fwxx_item9" />
+
 
                         <RelativeLayout
                             android:layout_width="match_parent"
@@ -211,13 +388,13 @@
                             android:gravity="left|center">
 
                             <EditText
-                                android:id="@+id/et_item_zcsstybh"
+                                android:id="@+id/et_item_clyj"
                                 style="@style/EditTextStyle3"
                                 android:layout_width="match_parent"
                                 android:layout_gravity="center"
                                 android:background="@null"
                                 android:focusableInTouchMode="false"
-                                android:hint="@string/str_fwxx_hint4" />
+                                android:hint="@string/str_fwxx_hint5" />
 
                             <ImageView
                                 android:layout_width="@dimen/x12"
@@ -232,69 +409,12 @@
 
                     </LinearLayout>
 
-
                     <LinearLayout style="@style/FormLayoutStyle_C">
 
                         <TextView
                             style="@style/FormTitleStyle"
-                            android:text="@string/str_fwxx_item7" />
+                            android:text="@string/str_fwxx_item10" />
 
-                        <LinearLayout
-                            android:layout_width="match_parent"
-                            android:layout_height="wrap_content"
-                            android:background="@mipmap/bg_edittext"
-                            android:gravity="left|center">
-
-                            <EditText
-                                android:id="@+id/et_item_zyl"
-                                style="@style/EditTextStyle3"
-                                android:layout_width="match_parent"
-                                android:layout_gravity="center"
-                                android:background="@null"
-                                android:inputType="numberDecimal"
-                                android:text="0" />
-
-                        </LinearLayout>
-
-                    </LinearLayout>
-
-                </LinearLayout>
-
-
-                <LinearLayout style="@style/FormLayoutStyle_P">
-
-                    <LinearLayout style="@style/FormLayoutStyle_C">
-
-                        <TextView
-                            style="@style/FormTitleStyle"
-                            android:text="@string/str_fwxx_item4" />
-
-                        <LinearLayout
-                            android:layout_width="match_parent"
-                            android:layout_height="wrap_content"
-                            android:background="@mipmap/bg_edittext_disable"
-                            android:gravity="left|center">
-
-                            <EditText
-                                android:id="@+id/et_item_cfxxtybh"
-                                style="@style/EditTextStyle3"
-                                android:layout_width="match_parent"
-                                android:layout_gravity="center"
-                                android:background="@null"
-                                android:enabled="false"
-                                android:hint="自动回填" />
-
-                        </LinearLayout>
-
-                    </LinearLayout>
-
-
-
-                    <LinearLayout style="@style/FormLayoutStyle_C">
-
-                        <TextView
-                            style="@style/FormTitleStyle"
-                            android:text="@string/str_fwxx_item5" />
 
                         <RelativeLayout
                             android:layout_width="match_parent"
@@ -303,13 +423,13 @@
                             android:gravity="left|center">
 
                             <EditText
-                                android:id="@+id/et_item_bzfs"
+                                android:id="@+id/et_item_sfczzdcy"
                                 style="@style/EditTextStyle3"
                                 android:layout_width="match_parent"
                                 android:layout_gravity="center"
                                 android:background="@null"
                                 android:focusableInTouchMode="false"
-                                android:hint="@string/str_fwxx_hint1" />
+                                android:hint="@string/common_select_tips" />
 
                             <ImageView
                                 android:layout_width="@dimen/x12"
@@ -322,38 +442,11 @@
 
                         </RelativeLayout>
 
-                    </LinearLayout>
-
-                </LinearLayout>
-
-
-                <LinearLayout style="@style/FormLayoutStyle_P">
-
-                    <LinearLayout style="@style/FormLayoutStyle_C">
-
-                        <TextView
-                            style="@style/FormTitleStyle"
-                            android:text="@string/str_fwxx_item6" />
-
-                        <LinearLayout
-                            android:layout_width="match_parent"
-                            android:layout_height="wrap_content"
-                            android:background="@mipmap/bg_edittext"
-                            android:gravity="left|center">
-
-                            <EditText
-                                android:id="@+id/et_item_bzfsjs"
-                                style="@style/EditTextStyle3"
-                                android:layout_width="match_parent"
-                                android:layout_gravity="center"
-                                android:background="@null"
-                                android:hint="@string/str_fwxx_hint2" />
-
-                        </LinearLayout>
 
                     </LinearLayout>
 
                 </LinearLayout>
+
 
                 <!-- 非虚拟标签展示 -->
                 <LinearLayout
@@ -385,14 +478,14 @@
                         <LinearLayout
                             android:id="@+id/ll_add_pch"
                             android:layout_width="wrap_content"
-                            android:layout_height="@dimen/x28"
+                            android:layout_height="wrap_content"
                             android:background="@drawable/button_style2"
                             android:gravity="center"
                             android:orientation="horizontal">
 
                             <ImageView
-                                android:layout_width="@dimen/x12"
-                                android:layout_height="@dimen/x12"
+                                android:layout_width="@dimen/x18"
+                                android:layout_height="@dimen/x18"
                                 android:src="@mipmap/ic_add" />
 
                             <TextView
@@ -405,6 +498,36 @@
 
                     </LinearLayout>
 
+                    <LinearLayout
+                        android:orientation="horizontal"
+                        android:layout_width="match_parent"
+                        android:layout_marginVertical="@dimen/x8"
+                        android:layout_height="wrap_content">
+
+                        <com.grkj.ytjqy_pad.utils.view.SSZHTextView
+                            android:id="@+id/tv_zyzl"
+                            android:layout_weight="1"
+                            style="@style/Font12Style"
+                            android:textColor="@color/colorPrimary"
+                            android:layout_width="0dp"
+                            android:gravity="center|left"
+                            android:text="转移总量：0吨" />
+
+
+                        <com.grkj.ytjqy_pad.utils.view.SSZHTextView
+                            android:id="@+id/tv_jszl"
+                            style="@style/Font12Style"
+                            android:layout_weight="1"
+                            android:layout_width="wrap_content"
+                            android:textColor="@color/color_font_red"
+                            android:gravity="center|right"
+                            android:text="接受总量：0吨" />
+
+                    </LinearLayout>
+
+
+
+
                     <!-- 转移批次号表头 -->
                     <LinearLayout
                         android:layout_width="match_parent"
@@ -413,32 +536,37 @@
                         android:background="@mipmap/bg_edittext"
                         android:gravity="center"
                         android:orientation="horizontal"
+                        android:layout_marginBottom="@dimen/x2"
                         android:paddingHorizontal="@dimen/x10"
                         android:paddingVertical="@dimen/x5">
 
-                        <TextView
-                            style="@style/Font12Style"
-                            android:layout_width="0dp"
-                            android:layout_weight="2"
-                            android:text="转移批次号" />
 
                         <TextView
                             style="@style/Font12Style"
                             android:layout_width="0dp"
-                            android:layout_weight="1"
+                            android:layout_weight="1.5"
                             android:gravity="center"
                             android:text="转移数量" />
 
                         <TextView
                             style="@style/Font12Style"
                             android:layout_width="0dp"
+                            android:layout_weight="1.5"
+                            android:gravity="center"
+                            android:text="接受数量" />
+
+                        <TextView
+                            style="@style/Font12Style"
+                            android:layout_width="0dp"
                             android:layout_weight="0.8"
                             android:gravity="center"
+                            android:visibility="gone"
                             android:text="计量单位" />
 
                         <TextView
                             style="@style/Font12Style"
                             android:layout_width="0dp"
+                            android:gravity="center"
                             android:layout_weight="2.2"
                             android:text="数字识别码" />
 
@@ -447,6 +575,7 @@
                             android:layout_width="0dp"
                             android:layout_weight="1"
                             android:gravity="center"
+                            android:visibility="gone"
                             android:text="数据来源" />
 
                         <TextView
@@ -477,6 +606,8 @@
         </com.grkj.ytjqy_pad.utils.view.MyScrollView>
 
 
+
+
         <RelativeLayout
             android:layout_width="match_parent"
             android:layout_height="@dimen/x60"
@@ -484,10 +615,12 @@
 
 
             <LinearLayout
-                android:layout_width="wrap_content"
+                android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_centerHorizontal="true"
-                android:gravity="center"
+                android:layout_alignParentBottom="true"
+                android:layout_marginBottom="@dimen/x30"
+                android:focusable="true"
+                android:gravity="center|bottom"
                 android:orientation="horizontal">
 
                 <LinearLayout
@@ -512,7 +645,6 @@
 
                 </LinearLayout>
 
-
                 <LinearLayout
                     android:id="@+id/ll_save"
                     android:layout_width="wrap_content"
@@ -535,28 +667,29 @@
 
                 </LinearLayout>
 
+
                 <LinearLayout
                     android:id="@+id/ll_delete"
-                    android:visibility="gone"
                     android:layout_width="wrap_content"
                     android:layout_height="@dimen/x28"
                     android:layout_marginRight="@dimen/x20"
                     android:background="@drawable/button_style4"
                     android:gravity="center"
-                    android:orientation="horizontal">
+                    android:orientation="horizontal"
+                    android:visibility="gone">
 
                     <ImageView
                         android:layout_width="@dimen/x12"
                         android:layout_height="@dimen/x12"
-                        android:src="@mipmap/ic_delete_white" />
+                        android:src="@mipmap/ic_cancel_white" />
 
                     <TextView
                         style="@style/BtnFontStyle"
                         android:layout_marginLeft="@dimen/x5"
                         android:padding="0dp"
                         android:text="删除" />
-
                 </LinearLayout>
+
 
             </LinearLayout>
 

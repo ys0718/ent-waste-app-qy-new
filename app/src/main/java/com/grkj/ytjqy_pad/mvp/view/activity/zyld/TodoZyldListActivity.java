@@ -107,7 +107,6 @@ public class TodoZyldListActivity extends BaseActivity<ZyldListPresenter> implem
     protected void initLandscapeView(){
         super.initLandscapeView();
         initTop();
-        findViewById(R.id.tv_title2).setVisibility(View.INVISIBLE);
         mRecyclerView.setLayoutManager(new GridLayoutManager(mContext,3));
     }
 
@@ -117,7 +116,6 @@ public class TodoZyldListActivity extends BaseActivity<ZyldListPresenter> implem
         super.initPortraitView();
         initTopToolbar("待办转移联单");
 
-        findViewById(R.id.tv_title2).setVisibility(View.GONE);
         ((TextView)findViewById(R.id.tv_left_bottom2)).setText("待办转移联单");
 
         mRecyclerView.setLayoutManager(new LinearLayoutManager(mContext));
