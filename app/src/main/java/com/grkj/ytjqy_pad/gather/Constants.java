@@ -54,6 +54,8 @@ public class Constants {
     public static final String APP_VERSION_CODE = "app_version_code";
     public static final int SCAN_REQUEST_CODE = 1011;
     public static final String BLT_CONNECTED_ADDRESS = "blt_connected_address";
+    // 沿用已有 key，值为分号分隔的多个地磅设备地址
+    public static final String BLT_SCALE_DATA_ADDRESSES = "blt_scale_data_address";
     public static final String KEY_RK = "RKysjbr";
     public static final String KEY_CK = "CKysjbr";
     public static final String KEY_JBRSJ = "jbrsj";

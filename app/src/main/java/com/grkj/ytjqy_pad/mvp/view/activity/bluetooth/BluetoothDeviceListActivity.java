@@ -34,6 +34,7 @@ import com.grkj.ytjqy_pad.utils.common.ToastUtil;
 
 import java.util.ArrayList;
 import java.util.Collections;
+import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
 
@@ -64,6 +65,7 @@ public class BluetoothDeviceListActivity extends SimpleActivity {
     private String selectedAddress = "";
     private String selectedDeviceName = "";
     private String connectedAddress = "";
+    private final Set<String> scaleDataAddresses = new HashSet<>();
     private String connectingAddress = "";
     private String pendingBondAddress = "";
 
@@ -74,6 +76,7 @@ public class BluetoothDeviceListActivity extends SimpleActivity {
 
     @Override
     protected void initEventAndData() {
+        loadScaleDataAddresses();
         bluetoothSwitch = findViewById(R.id.switch_bluetooth);
         bluetoothSummary = findViewById(R.id.tv_bluetooth_summary);
         scanStatus = findViewById(R.id.tv_scan_status);
@@ -160,7 +163,12 @@ public class BluetoothDeviceListActivity extends SimpleActivity {
 
             @Override
             public void onWeightReceived(float weight, byte[] rawData) {
-                // 设备列表页只使用首包数据确认连接，重量由称重页面处理
+                // 每个设备首次收到有效数据时加入地磅集合，保存并刷新列表
+                if (rawData != null && rawData.length > 0 && !TextUtils.isEmpty(connectedAddress)
+                        && scaleDataAddresses.add(connectedAddress)) {
+                    saveScaleDataAddresses();
+                    refreshDevices();
+                }
             }
 
             @Override
@@ -462,6 +470,9 @@ public class BluetoothDeviceListActivity extends SimpleActivity {
         if (TextUtils.equals(savedAddress, address)) {
             SPUtils.remove(mContext, Constants.BLT_CONNECTED_ADDRESS);
         }
+        if (scaleDataAddresses.remove(address)) {
+            saveScaleDataAddresses();
+        }
         for (int i = pairedDevices.size() - 1; i >= 0; i--) {
             if (TextUtils.equals(pairedDevices.get(i).getAddress(), address)) {
                 pairedDevices.remove(i);
@@ -540,6 +551,23 @@ public class BluetoothDeviceListActivity extends SimpleActivity {
         connectingAddress = "";
         updateBluetoothState();
         refreshDevices();
+    }
+
+    private void loadScaleDataAddresses() {
+        String savedAddresses = (String) SPUtils.get(mContext, Constants.BLT_SCALE_DATA_ADDRESSES, "");
+        scaleDataAddresses.clear();
+        if (!TextUtils.isEmpty(savedAddresses)) {
+            Collections.addAll(scaleDataAddresses, TextUtils.split(savedAddresses, ";"));
+        }
+    }
+
+    private void saveScaleDataAddresses() {
+        if (scaleDataAddresses.isEmpty()) {
+            SPUtils.remove(mContext, Constants.BLT_SCALE_DATA_ADDRESSES);
+        } else {
+            SPUtils.put(mContext, Constants.BLT_SCALE_DATA_ADDRESSES,
+                    TextUtils.join(";", scaleDataAddresses));
+        }
     }
 
     private void refreshDevices() {
@@ -681,7 +709,8 @@ public class BluetoothDeviceListActivity extends SimpleActivity {
 
             BluetoothDevice device = row.device;
             String address = device.getAddress();
-            holder.name.setText(getDeviceName(device));
+            holder.name.setText(getDeviceName(device)
+                    + (scaleDataAddresses.contains(address) ? "（地磅）" : ""));
             holder.address.setText(address);
             if (TextUtils.equals(connectedAddress, address)) {
                 holder.state.setText("已连接");

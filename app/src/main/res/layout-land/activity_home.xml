@@ -61,26 +61,15 @@
 
     <LinearLayout
         android:layout_width="match_parent"
-        android:visibility="gone"
         android:layout_height="wrap_content">
 
-        <com.grkj.ytjqy_pad.utils.view.MarqueeView
+        <com.grkj.ytjqy_pad.utils.view.MarqueeTextView
             android:id="@+id/marqueeView"
+            android:layout_gravity="center"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:ellipsize="marquee"
-            android:focusable="true"
-            android:focusableInTouchMode="true"
-            android:marqueeRepeatLimit="marquee_forever"
-            android:scrollHorizontally="true"
-            android:singleLine="true"
-            android:text="心中有阳光，脚底有力量！心中有阳光，脚底有力量！心中有阳光，脚底有力量！心中有阳光，脚底有力量！心中有阳光，脚底有力量！心中有阳光，脚底有力量！"
-            android:textSize="@dimen/x20"
-            android:textColor="@color/color_font_red"
-            app:layout_constraintBottom_toBottomOf="parent"
-            app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintStart_toStartOf="parent"/>
-
+            android:visibility="gone"
+            android:paddingHorizontal="@dimen/x20" />
 
     </LinearLayout>
 

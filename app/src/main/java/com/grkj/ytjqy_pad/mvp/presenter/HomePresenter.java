@@ -105,6 +105,25 @@ public class HomePresenter extends RxPresenter<HomePresenter.View> {
         }, mContext, false));
     }
 
+    /**
+     * 请求到期提示
+     */
+    public void getDeadlineTips() {
+        Observable<Object> observable = apiServer.CommonGet(token, ApiUrl.URL_DEADLINE_TIPS, new HashMap<>()).map(new HttpResultFunc<Object>());
+        addSubscription(observable, new SubscriberCallBack(new ApiCallback<String>() {
+            @Override
+            public void onSuccess(String result) {
+                KLog.e(result);
+                mView.getDeadlineTipsSuccess(result);
+            }
+
+            @Override
+            public void onFailure(String msg) {
+                mView.showError(msg);
+            }
+        }, mContext, false));
+    }
+
 
 
 
@@ -114,6 +133,8 @@ public class HomePresenter extends RxPresenter<HomePresenter.View> {
         void getDwListSuccess(Object rows);
 
         void getLastedNoticeSuccess(NoticeBean noticeBean);
+
+        void getDeadlineTipsSuccess(String tips);
     }
 
 

@@ -39,6 +39,8 @@ import java.util.List;
 public class SearchSpinner extends RelativeLayout implements View.OnClickListener, AdapterView.OnItemClickListener {
 
     private static final String TAG = "SearchSpinner";
+    /** 竖屏时下拉弹窗距离屏幕左右两侧保留的边距(像素) */
+    private static final int PORTRAIT_POPUP_SIDE_MARGIN = 50;
     private EditText editText;
     private ImageView mRightIv;
     private View mRightImageTopView;
@@ -314,6 +316,8 @@ public class SearchSpinner extends RelativeLayout implements View.OnClickListene
 
             @Override
             public void show() {
+                //展示前按屏幕方向重新计算弹窗宽度，保证与 HistorySearchSpinner 的表现一致
+                setPopupWidth();
                 super.show();
                 isPopupWindowShowing = true;
                 mRightImageTopView.setClickable(true);
@@ -333,9 +337,8 @@ public class SearchSpinner extends RelativeLayout implements View.OnClickListene
         popupWindow.setOnItemClickListener(this);
         popupWindow.setSoftInputMode(WindowManager.LayoutParams.SOFT_INPUT_ADJUST_RESIZE);
         popupWindow.setPromptPosition(ListPopupWindow.POSITION_PROMPT_BELOW);
-//        popupWindow.setWidth(ViewGroup.LayoutParams.WRAP_CONTENT);
 
-        popupWindow.setWidth(mLayout.getWidth());
+//        popupWindow.setWidth(ViewGroup.LayoutParams.WRAP_CONTENT);
 
 //        popupWindow.setHeight(ViewGroup.LayoutParams.WRAP_CONTENT);
 
@@ -352,6 +355,35 @@ public class SearchSpinner extends RelativeLayout implements View.OnClickListene
                 isPopupWindowShowing = false;
             }
         });
+    }
+
+
+    /**
+     * 设置下拉弹窗宽度(参照 HistorySearchSpinner 的处理方式)
+     * 横屏：宽度与控件宽度保持一致
+     * 竖屏：宽度为屏幕宽度减去左右两侧边距，并向左偏移使弹窗铺满屏幕
+     */
+    private void setPopupWidth() {
+        if (ori == mConfiguration.ORIENTATION_LANDSCAPE) {//横屏
+            popupWindow.setWidth(mLayout.getWidth());
+        } else {//竖屏
+            //下拉内容宽度设置为整个屏幕宽度，并向左偏移使弹窗铺满屏幕
+            int screenWidth = mContext.getResources().getDisplayMetrics().widthPixels;
+            popupWindow.setWidth(screenWidth - PORTRAIT_POPUP_SIDE_MARGIN * 2);
+            popupWindow.setHorizontalOffset(getPortraitHorizontalOffset());
+        }
+    }
+
+    /**
+     * 计算竖屏时下拉弹窗相对锚点的水平偏移量，
+     * 使弹窗左侧距离屏幕左侧 PORTRAIT_POPUP_SIDE_MARGIN 像素
+     */
+    private int getPortraitHorizontalOffset() {
+        int[] anchorLocation = new int[2];
+        editText.getLocationOnScreen(anchorLocation);
+        int[] rootLocation = new int[2];
+        mLayout.getRootView().getLocationOnScreen(rootLocation);
+        return PORTRAIT_POPUP_SIDE_MARGIN - (anchorLocation[0] - rootLocation[0]);
     }
 
 

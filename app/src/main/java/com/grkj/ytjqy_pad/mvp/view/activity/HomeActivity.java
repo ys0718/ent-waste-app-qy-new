@@ -43,6 +43,8 @@ import com.grkj.ytjqy_pad.utils.common.SPUtils;
 import com.grkj.ytjqy_pad.utils.common.ToastUtil;
 import com.grkj.ytjqy_pad.utils.popwindow.SelectPopupWindowBean;
 import com.grkj.ytjqy_pad.utils.view.GrRecyclerView;
+import com.grkj.ytjqy_pad.utils.view.MarqueeTextView;
+import com.grkj.ytjqy_pad.utils.view.MarqueeView;
 import com.grkj.ytjqy_pad.utils.view.NoticeDialog;
 import com.grkj.ytjqy_pad.utils.view.RefreshUtils;
 import com.grkj.ytjqy_pad.utils.view.listdialog.WarmingDialog;
@@ -88,6 +90,12 @@ public class HomeActivity extends BaseActivity<HomePresenter> implements HomePre
     @BindView(R.id.btnRv)
     GrRecyclerView btnRv;
 
+//    @BindView(R.id.marqueeView2)
+//    MarqueeView marqueeView2;
+
+    @BindView(R.id.marqueeView)
+    MarqueeTextView marqueeView;
+
     SmartRefreshLayout refresh_layout;
 
     private String menuListStr;
@@ -129,6 +137,7 @@ public class HomeActivity extends BaseActivity<HomePresenter> implements HomePre
 
         getHnDwList();
         mPresenter.getLastedNotice();
+        mPresenter.getDeadlineTips();
         initBottom();
     }
 
@@ -607,6 +616,16 @@ public class HomeActivity extends BaseActivity<HomePresenter> implements HomePre
                 }
             });
             dialog.show();
+        }
+    }
+
+    @Override
+    public void getDeadlineTipsSuccess(String tips) {
+        if (TextUtils.isEmpty(tips)){
+            marqueeView.setVisibility(View.GONE);
+        }else {
+            marqueeView.setVisibility(View.VISIBLE);
+            marqueeView.setText(tips);
         }
     }
 

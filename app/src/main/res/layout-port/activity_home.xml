@@ -325,6 +325,26 @@
 
             </android.support.v7.widget.CardView>
 
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content">
+
+
+                <com.grkj.ytjqy_pad.utils.view.MarqueeTextView
+                    android:id="@+id/marqueeView"
+                    android:layout_gravity="center"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:visibility="gone"
+                    android:layout_marginVertical="@dimen/x10"
+                    android:paddingHorizontal="@dimen/x20" />
+
+
+
+            </LinearLayout>
+
+
+
 
             <com.grkj.ytjqy_pad.utils.view.GrRecyclerView
                 android:id="@+id/btnRv"
@@ -337,31 +357,6 @@
                 android:overScrollMode="never"
                 android:scrollbars="none" />
 
-
-            <LinearLayout
-                android:layout_width="match_parent"
-                android:visibility="gone"
-                android:layout_height="wrap_content">
-
-                <com.grkj.ytjqy_pad.utils.view.MarqueeView
-                    android:id="@+id/marqueeView"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:ellipsize="marquee"
-                    android:focusable="true"
-                    android:focusableInTouchMode="true"
-                    android:marqueeRepeatLimit="marquee_forever"
-                    android:scrollHorizontally="true"
-                    android:singleLine="true"
-                    android:text="心中有阳光，脚底有力量！心中有阳光，脚底有力量！心中有阳光，脚底有力量！心中有阳光，脚底有力量！心中有阳光，脚底有力量！心中有阳光，脚底有力量！"
-                    android:textColor="@color/color_font_red"
-                    android:textSize="@dimen/x20"
-                    app:layout_constraintBottom_toBottomOf="parent"
-                    app:layout_constraintEnd_toEndOf="parent"
-                    app:layout_constraintStart_toStartOf="parent" />
-
-
-            </LinearLayout>
 
 
             <com.grkj.ytjqy_pad.utils.view.GrRecyclerView

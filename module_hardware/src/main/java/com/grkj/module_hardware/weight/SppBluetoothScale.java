@@ -309,7 +309,7 @@ public class SppBluetoothScale {
             Log.d(TAG, "当前连接失败已处理，忽略重复重连请求");
             return;
         }
-        if (hasConnectedOnce && reconnectCount < 5 && callback != null) { //有成功连接记录时，重连5次
+        if (hasConnectedOnce && reconnectCount < 5 && callback != null && socket!=null) { //有成功连接记录时，重连5次
             postError("连接失败，尝试重新连接...(" + (reconnectCount + 1) + "/5)");
             // 清理本次失败产生的资源（不通知断开，因为状态本来就是断开）
             closeAndCleanup(false);

@@ -14,6 +14,9 @@ public class ApiUrl {
     //最新公告
     public static final String URL_LASTED_NOTICE = "/ent-waste-qy/sys/sysnotice/getlastedNotice";
 
+    //到期提示
+    public static final String URL_DEADLINE_TIPS = "/ent-waste-qy/mobile/common/getTips";
+
     //产废/入库/出库统计
     public static final String URL_GET_TOTAL = "/ent-waste-qy/homePage/getCflAndRklAndCkl";
 

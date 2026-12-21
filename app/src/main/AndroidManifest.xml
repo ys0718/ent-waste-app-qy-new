@@ -108,7 +108,7 @@
             android:name=".mvp.view.activity.WelcomeActivity"
             android:configChanges="keyboardHidden"
             android:launchMode="singleTask"
-            android:screenOrientation="landscape"
+            android:screenOrientation="portrait"
             android:exported="true"
             android:windowSoftInputMode="stateHidden|stateAlwaysHidden|stateVisible|adjustPan">
 
@@ -126,7 +126,7 @@
             android:name=".mvp.view.activity.ViewTestActivity"
             android:configChanges="keyboardHidden"
             android:launchMode="singleTask"
-            android:screenOrientation="landscape"
+            android:screenOrientation="portrait"
             android:exported="false"
             android:windowSoftInputMode="stateHidden|stateAlwaysHidden|stateVisible|adjustPan">
 
@@ -144,7 +144,7 @@
             android:name=".mvp.view.activity.LoginActivity"
             android:configChanges="keyboardHidden"
             android:launchMode="singleTask"
-            android:screenOrientation="landscape"
+            android:screenOrientation="portrait"
             android:exported="false"
             android:windowSoftInputMode="stateHidden|stateAlwaysHidden|stateVisible|adjustPan" />
         <!-- 配置服务器页面 -->
@@ -152,7 +152,7 @@
             android:name=".mvp.view.activity.SettingServerActivity"
             android:configChanges="keyboardHidden"
             android:launchMode="singleTask"
-            android:screenOrientation="landscape"
+            android:screenOrientation="portrait"
             android:exported="false"
             android:windowSoftInputMode="stateHidden|stateAlwaysHidden|stateVisible|adjustPan" />
         <!-- 新菜单主页 -->
@@ -160,7 +160,7 @@
             android:name=".mvp.view.activity.HomeActivity"
             android:configChanges="keyboardHidden"
             android:launchMode="singleTask"
-            android:screenOrientation="landscape"
+            android:screenOrientation="portrait"
             android:exported="false"
             android:windowSoftInputMode="stateHidden|stateAlwaysHidden|stateVisible|adjustPan" />
         <!-- 旧菜单主页 -->
@@ -168,7 +168,7 @@
             android:name=".mvp.view.activity.OldHomeActivity"
             android:configChanges="keyboardHidden"
             android:launchMode="singleTask"
-            android:screenOrientation="landscape"
+            android:screenOrientation="portrait"
             android:exported="false"
             android:windowSoftInputMode="stateHidden|stateAlwaysHidden|stateVisible|adjustPan" />
         <!-- 旧usb打印 -->
@@ -178,7 +178,7 @@
             android:name=".mvp.view.activity.printer2.NewPrintLabelActivity"
             android:configChanges="keyboardHidden"
             android:launchMode="singleTask"
-            android:screenOrientation="landscape"
+            android:screenOrientation="portrait"
             android:exported="false"
             android:windowSoftInputMode="stateHidden|stateAlwaysHidden|stateVisible|adjustPan" />
 
@@ -187,7 +187,7 @@
             android:configChanges="keyboardHidden"
             android:hardwareAccelerated="false"
             android:launchMode="singleTask"
-            android:screenOrientation="landscape"
+            android:screenOrientation="portrait"
             android:exported="false"
             android:windowSoftInputMode="stateHidden|stateAlwaysHidden|stateVisible|adjustPan" />
         <!-- 蓝牙打印 -->
@@ -196,7 +196,7 @@
             android:name=".mvp.view.activity.SettingActivity"
             android:configChanges="keyboardHidden"
             android:launchMode="singleTask"
-            android:screenOrientation="landscape"
+            android:screenOrientation="portrait"
             android:exported="false"
             android:windowSoftInputMode="stateHidden|stateAlwaysHidden|stateVisible|adjustPan" />
         <!-- 修改密码 -->
@@ -204,7 +204,7 @@
             android:name=".mvp.view.activity.ChangePswActivity"
             android:configChanges="keyboardHidden"
             android:launchMode="singleTask"
-            android:screenOrientation="landscape"
+            android:screenOrientation="portrait"
             android:exported="false"
             android:windowSoftInputMode="stateHidden|stateAlwaysHidden|stateVisible|adjustPan" />
         <!-- 关于 -->
@@ -212,7 +212,7 @@
             android:name=".mvp.view.activity.SettingAboutActivity"
             android:configChanges="keyboardHidden"
             android:launchMode="singleTask"
-            android:screenOrientation="landscape"
+            android:screenOrientation="portrait"
             android:exported="false"
             android:windowSoftInputMode="stateHidden|stateAlwaysHidden|stateVisible|adjustPan" />
         <!-- 视频监控 -->
@@ -220,7 +220,7 @@
             android:name=".mvp.view.activity.VideoActivity"
             android:configChanges="keyboardHidden"
             android:launchMode="singleTask"
-            android:screenOrientation="landscape"
+            android:screenOrientation="portrait"
             android:exported="false"
             android:windowSoftInputMode="stateHidden|stateAlwaysHidden|stateVisible|adjustPan" />
         <!-- 产废登记列表 -->
@@ -228,7 +228,7 @@
             android:name=".mvp.view.activity.ProductRecordListActivity"
             android:configChanges="keyboardHidden"
             android:launchMode="singleTask"
-            android:screenOrientation="landscape"
+            android:screenOrientation="portrait"
             android:exported="false"
             android:windowSoftInputMode="stateHidden|stateAlwaysHidden|stateVisible|adjustPan" />
         <!-- 产废登记信息 -->
@@ -236,7 +236,7 @@
             android:name=".mvp.view.activity.ProductRecordInfoActivity"
             android:configChanges="keyboardHidden"
             android:launchMode="singleTask"
-            android:screenOrientation="landscape"
+            android:screenOrientation="portrait"
             android:exported="false"
             android:windowSoftInputMode="stateHidden|stateAlwaysHidden|stateVisible|adjustPan" />
         <!-- 一般固废列表(美的) -->
@@ -244,7 +244,7 @@
             android:name=".mvp.view.activity.ybgf.YbgfListActivity"
             android:configChanges="keyboardHidden"
             android:launchMode="singleTask"
-            android:screenOrientation="landscape"
+            android:screenOrientation="portrait"
             android:exported="false"
             android:windowSoftInputMode="stateHidden|stateAlwaysHidden|stateVisible|adjustPan" />
         <!-- 一般固废信息(美的) -->
@@ -252,7 +252,7 @@
             android:name=".mvp.view.activity.ybgf.YbgfInfoActivity"
             android:configChanges="keyboardHidden"
             android:launchMode="singleTask"
-            android:screenOrientation="landscape"
+            android:screenOrientation="portrait"
             android:exported="false"
             android:windowSoftInputMode="stateHidden|stateAlwaysHidden|stateVisible|adjustPan" />
         <!-- 通过贮存设施获取废物列表 -->
@@ -260,7 +260,7 @@
             android:name=".mvp.view.activity.SelectWasteByZcssListActivity"
             android:configChanges="keyboardHidden"
             android:launchMode="singleTask"
-            android:screenOrientation="landscape"
+            android:screenOrientation="portrait"
             android:exported="false"
             android:windowSoftInputMode="stateHidden|stateAlwaysHidden|stateVisible|adjustPan" />
         <!-- 选择产生环节废物列表 -->
@@ -268,7 +268,7 @@
             android:name=".mvp.view.activity.xnbq.SelectCshjWasteListActivity"
             android:configChanges="keyboardHidden"
             android:launchMode="singleTask"
-            android:screenOrientation="landscape"
+            android:screenOrientation="portrait"
             android:exported="false"
             android:windowSoftInputMode="stateHidden|stateAlwaysHidden|stateVisible|adjustPan" />
         <!-- 产废并入库列表 -->
@@ -276,7 +276,7 @@
             android:name=".mvp.view.activity.sc.ProductAndInputListActivity"
             android:configChanges="keyboardHidden"
             android:launchMode="singleTask"
-            android:screenOrientation="landscape"
+            android:screenOrientation="portrait"
             android:exported="false"
             android:windowSoftInputMode="stateHidden|stateAlwaysHidden|stateVisible|adjustPan" />
 
@@ -285,7 +285,7 @@
             android:name=".mvp.view.activity.sc.ProductAndInputInfoActivity"
             android:configChanges="keyboardHidden"
             android:launchMode="standard"
-            android:screenOrientation="landscape"
+            android:screenOrientation="portrait"
             android:exported="false"
             android:windowSoftInputMode="stateHidden|stateAlwaysHidden|stateVisible|adjustPan" />
 
@@ -294,7 +294,7 @@
             android:name=".mvp.view.activity.hn.ProductAndInputListActivity"
             android:configChanges="keyboardHidden"
             android:launchMode="singleTask"
-            android:screenOrientation="landscape"
+            android:screenOrientation="portrait"
             android:exported="false"
             android:windowSoftInputMode="stateHidden|stateAlwaysHidden|stateVisible|adjustPan" />
 
@@ -303,7 +303,7 @@
             android:name=".mvp.view.activity.hn.ProductAndInputInfoActivity"
             android:configChanges="keyboardHidden"
             android:launchMode="singleTask"
-            android:screenOrientation="landscape"
+            android:screenOrientation="portrait"
             android:exported="false"
             android:windowSoftInputMode="stateHidden|stateAlwaysHidden|stateVisible|adjustPan" />
 
@@ -312,7 +312,7 @@
             android:name=".mvp.view.activity.ProductInputListActivity"
             android:configChanges="keyboardHidden"
             android:launchMode="singleTask"
-            android:screenOrientation="landscape"
+            android:screenOrientation="portrait"
             android:exported="false"
             android:windowSoftInputMode="stateHidden|stateAlwaysHidden|stateVisible|adjustPan" />
         <!-- 处置单位入库列表 -->
@@ -320,7 +320,7 @@
             android:name=".mvp.view.activity.czdw.ProductInputListActivity"
             android:configChanges="keyboardHidden"
             android:launchMode="singleTask"
-            android:screenOrientation="landscape"
+            android:screenOrientation="portrait"
             android:exported="false"
             android:windowSoftInputMode="stateHidden|stateAlwaysHidden|stateVisible|adjustPan" />
         <!-- 处置单位扫码入库 -->
@@ -328,7 +328,7 @@
             android:name=".mvp.view.activity.czdw.InputScanActivity"
             android:configChanges="keyboardHidden"
             android:launchMode="singleTask"
-            android:screenOrientation="landscape"
+            android:screenOrientation="portrait"
             android:exported="false"
             android:windowSoftInputMode="stateHidden|stateAlwaysHidden|stateVisible|adjustPan" />
         <!-- 处置单位出库列表 -->
@@ -336,7 +336,7 @@
             android:name=".mvp.view.activity.czdw.ProductOutputListActivity"
             android:configChanges="keyboardHidden"
             android:launchMode="singleTask"
-            android:screenOrientation="landscape"
+            android:screenOrientation="portrait"
             android:exported="false"
             android:windowSoftInputMode="stateHidden|stateAlwaysHidden|stateVisible|adjustPan" />
         <!-- 处置单位出库列表 -->
@@ -344,7 +344,7 @@
             android:name=".mvp.view.activity.hn.ProductOutputListActivity"
             android:configChanges="keyboardHidden"
             android:launchMode="singleTask"
-            android:screenOrientation="landscape"
+            android:screenOrientation="portrait"
             android:exported="false"
             android:windowSoftInputMode="stateHidden|stateAlwaysHidden|stateVisible|adjustPan" />
         <!-- 处置单位批量出库 -->
@@ -352,7 +352,7 @@
             android:name=".mvp.view.activity.czdw.OutputLargeScanActivity"
             android:configChanges="keyboardHidden"
             android:launchMode="singleTask"
-            android:screenOrientation="landscape"
+            android:screenOrientation="portrait"
             android:exported="false"
             android:windowSoftInputMode="stateHidden|stateAlwaysHidden|stateVisible|adjustPan" />
         <!-- 处置单位扫码出库 -->
@@ -360,7 +360,7 @@
             android:name=".mvp.view.activity.czdw.OutputScanActivity"
             android:configChanges="keyboardHidden"
             android:launchMode="singleTask"
-            android:screenOrientation="landscape"
+            android:screenOrientation="portrait"
             android:exported="false"
             android:windowSoftInputMode="stateHidden|stateAlwaysHidden|stateVisible|adjustPan" />
         <!-- 处置单位出库信息 -->
@@ -369,7 +369,7 @@
             android:name=".mvp.view.activity.SelectWasteListActivity"
             android:configChanges="keyboardHidden"
             android:launchMode="singleTask"
-            android:screenOrientation="landscape"
+            android:screenOrientation="portrait"
             android:exported="false"
             android:windowSoftInputMode="stateHidden|stateAlwaysHidden|stateVisible|adjustPan" />
         <!-- 经营台账-选择转移联单列表 -->
@@ -377,7 +377,7 @@
             android:name=".mvp.view.activity.jytz.SelectZyldListActivity"
             android:configChanges="keyboardHidden"
             android:launchMode="singleTask"
-            android:screenOrientation="landscape"
+            android:screenOrientation="portrait"
             android:exported="false"
             android:windowSoftInputMode="stateHidden|stateAlwaysHidden|stateVisible|adjustPan" />
         <!-- 经营台账-数字识别码多选列表 -->
@@ -385,7 +385,7 @@
             android:name=".mvp.view.activity.jytz.SelectMultiNumListActivity"
             android:configChanges="keyboardHidden"
             android:launchMode="singleTask"
-            android:screenOrientation="landscape"
+            android:screenOrientation="portrait"
             android:exported="false"
             android:windowSoftInputMode="stateHidden|stateAlwaysHidden|stateVisible|adjustPan" />
         <!--  经营台账-利用处置废物多选列表 -->
@@ -393,7 +393,7 @@
             android:name=".mvp.view.activity.jytz.SelectMultiLyczfwListActivity"
             android:configChanges="keyboardHidden"
             android:launchMode="singleTask"
-            android:screenOrientation="landscape"
+            android:screenOrientation="portrait"
             android:exported="false"
             android:windowSoftInputMode="stateHidden|stateAlwaysHidden|stateVisible|adjustPan" />
         <!-- 多选选择产废/出库信息列表 -->
@@ -401,7 +401,7 @@
             android:name=".mvp.view.activity.SelectMultiWasteListActivity"
             android:configChanges="keyboardHidden"
             android:launchMode="singleTask"
-            android:screenOrientation="landscape"
+            android:screenOrientation="portrait"
             android:exported="false"
             android:windowSoftInputMode="stateHidden|stateAlwaysHidden|stateVisible|adjustPan" />
         <!-- 入库信息 -->
@@ -409,7 +409,7 @@
             android:name=".mvp.view.activity.ProductInputInfoActivity"
             android:configChanges="keyboardHidden"
             android:launchMode="singleTask"
-            android:screenOrientation="landscape"
+            android:screenOrientation="portrait"
             android:exported="false"
             android:windowSoftInputMode="stateHidden|stateAlwaysHidden|stateVisible|adjustPan" />
         <!-- 入库、出库校准信息 -->
@@ -417,7 +417,7 @@
             android:name=".mvp.view.activity.CheckInfoActivity"
             android:configChanges="keyboardHidden"
             android:launchMode="singleTask"
-            android:screenOrientation="landscape"
+            android:screenOrientation="portrait"
             android:exported="false"
             android:windowSoftInputMode="stateHidden|stateAlwaysHidden|stateVisible|adjustPan" />
         <!-- 处置单位批量入库 -->
@@ -425,7 +425,7 @@
             android:name=".mvp.view.activity.czdw.InputLargeScanActivity"
             android:configChanges="keyboardHidden"
             android:launchMode="singleTask"
-            android:screenOrientation="landscape"
+            android:screenOrientation="portrait"
             android:exported="false"
             android:windowSoftInputMode="stateHidden|stateAlwaysHidden|stateVisible|adjustPan" />
         <!-- 去皮列表 -->
@@ -433,7 +433,7 @@
             android:name=".mvp.view.activity.TareListActivity"
             android:configChanges="keyboardHidden"
             android:launchMode="singleTask"
-            android:screenOrientation="landscape"
+            android:screenOrientation="portrait"
             android:exported="false"
             android:windowSoftInputMode="stateHidden|stateAlwaysHidden|stateVisible|adjustPan" />
         <!-- 去皮信息 -->
@@ -441,7 +441,7 @@
             android:name=".mvp.view.activity.TareInfoActivity"
             android:configChanges="keyboardHidden"
             android:launchMode="singleTask"
-            android:screenOrientation="landscape"
+            android:screenOrientation="portrait"
             android:exported="false"
             android:windowSoftInputMode="stateHidden|stateAlwaysHidden|stateVisible|adjustPan" />
         <!-- 出库列表 -->
@@ -449,7 +449,7 @@
             android:name=".mvp.view.activity.ProductOutputListActivity"
             android:configChanges="keyboardHidden"
             android:launchMode="singleTask"
-            android:screenOrientation="landscape"
+            android:screenOrientation="portrait"
             android:exported="false"
             android:windowSoftInputMode="stateHidden|stateAlwaysHidden|stateVisible|adjustPan" />
         <!-- 出库信息 -->
@@ -457,7 +457,7 @@
             android:name=".mvp.view.activity.ProductOutputInfoActivity"
             android:configChanges="keyboardHidden"
             android:launchMode="singleTask"
-            android:screenOrientation="landscape"
+            android:screenOrientation="portrait"
             android:exported="false"
             android:windowSoftInputMode="stateHidden|stateAlwaysHidden|stateVisible|adjustPan" />
         <!-- 出库信息 -->
@@ -465,7 +465,7 @@
             android:name=".mvp.view.activity.hn.ProductOutputInfoActivity"
             android:configChanges="keyboardHidden"
             android:launchMode="singleTask"
-            android:screenOrientation="landscape"
+            android:screenOrientation="portrait"
             android:exported="false"
             android:windowSoftInputMode="stateHidden|stateAlwaysHidden|stateVisible|adjustPan" />
         <!-- 自行利用列表 -->
@@ -473,7 +473,7 @@
             android:name=".mvp.view.activity.ProductZxlyListActivity"
             android:configChanges="keyboardHidden"
             android:launchMode="singleTask"
-            android:screenOrientation="landscape"
+            android:screenOrientation="portrait"
             android:exported="false"
             android:windowSoftInputMode="stateHidden|stateAlwaysHidden|stateVisible|adjustPan" />
         <!-- 自行处置列表 -->
@@ -481,7 +481,7 @@
             android:name=".mvp.view.activity.ProductZxczListActivity"
             android:configChanges="keyboardHidden"
             android:launchMode="singleTask"
-            android:screenOrientation="landscape"
+            android:screenOrientation="portrait"
             android:exported="false"
             android:windowSoftInputMode="stateHidden|stateAlwaysHidden|stateVisible|adjustPan" />
         <!-- 自行利用信息 -->
@@ -489,7 +489,7 @@
             android:name=".mvp.view.activity.ProductZxlyInfoActivity"
             android:configChanges="keyboardHidden"
             android:launchMode="singleTask"
-            android:screenOrientation="landscape"
+            android:screenOrientation="portrait"
             android:exported="false"
             android:windowSoftInputMode="stateHidden|stateAlwaysHidden|stateVisible|adjustPan" />
         <!-- 自行利用扫码登记 -->
@@ -497,7 +497,7 @@
             android:name=".mvp.view.activity.ZxlyLargeScanActivity"
             android:configChanges="keyboardHidden"
             android:launchMode="singleTask"
-            android:screenOrientation="landscape"
+            android:screenOrientation="portrait"
             android:exported="false"
             android:windowSoftInputMode="stateHidden|stateAlwaysHidden|stateVisible|adjustPan" />
         <!-- 委外利用扫码登记 -->
@@ -505,7 +505,7 @@
             android:name=".mvp.view.activity.WwlyLargeScanActivity"
             android:configChanges="keyboardHidden"
             android:launchMode="singleTask"
-            android:screenOrientation="landscape"
+            android:screenOrientation="portrait"
             android:exported="false"
             android:windowSoftInputMode="stateHidden|stateAlwaysHidden|stateVisible|adjustPan" />
         <!-- 委外利用列表 -->
@@ -513,7 +513,7 @@
             android:name=".mvp.view.activity.ProductWwlyListActivity"
             android:configChanges="keyboardHidden"
             android:launchMode="singleTask"
-            android:screenOrientation="landscape"
+            android:screenOrientation="portrait"
             android:exported="false"
             android:windowSoftInputMode="stateHidden|stateAlwaysHidden|stateVisible|adjustPan" />
         <!-- 委外处置列表 -->
@@ -521,7 +521,7 @@
             android:name=".mvp.view.activity.ProductWwczListActivity"
             android:configChanges="keyboardHidden"
             android:launchMode="singleTask"
-            android:screenOrientation="landscape"
+            android:screenOrientation="portrait"
             android:exported="false"
             android:windowSoftInputMode="stateHidden|stateAlwaysHidden|stateVisible|adjustPan" />
         <!-- 委外利用信息 -->
@@ -529,7 +529,7 @@
             android:name=".mvp.view.activity.ProductWwlyInfoActivity"
             android:configChanges="keyboardHidden"
             android:launchMode="singleTask"
-            android:screenOrientation="landscape"
+            android:screenOrientation="portrait"
             android:exported="false"
             android:windowSoftInputMode="stateHidden|stateAlwaysHidden|stateVisible|adjustPan" />
         <!-- 数据上报列表 -->
@@ -537,7 +537,7 @@
             android:name=".mvp.view.activity.DataUploadListActivity"
             android:configChanges="keyboardHidden"
             android:launchMode="singleTask"
-            android:screenOrientation="landscape"
+            android:screenOrientation="portrait"
             android:exported="false"
             android:windowSoftInputMode="stateHidden|stateAlwaysHidden|stateVisible|adjustPan" />
         <!-- 数据上报信息 -->
@@ -545,7 +545,7 @@
             android:name=".mvp.view.activity.DataUploadInfoActivity"
             android:configChanges="keyboardHidden"
             android:launchMode="singleTask"
-            android:screenOrientation="landscape"
+            android:screenOrientation="portrait"
             android:exported="false"
             android:windowSoftInputMode="stateHidden|stateAlwaysHidden|stateVisible|adjustPan" />
         <!-- 打印列表 -->
@@ -553,7 +553,7 @@
             android:name=".mvp.view.activity.PrintListActivity"
             android:configChanges="keyboardHidden"
             android:launchMode="singleTask"
-            android:screenOrientation="landscape"
+            android:screenOrientation="portrait"
             android:exported="false"
             android:windowSoftInputMode="stateHidden|stateAlwaysHidden|stateVisible|adjustPan" />
         <!-- 经营打印列表 -->
@@ -561,7 +561,7 @@
             android:name=".mvp.view.activity.JydwPrintListActivity"
             android:configChanges="keyboardHidden"
             android:launchMode="singleTask"
-            android:screenOrientation="landscape"
+            android:screenOrientation="portrait"
             android:exported="false"
             android:windowSoftInputMode="stateHidden|stateAlwaysHidden|stateVisible|adjustPan" />
         <!-- 批量打印列表 -->
@@ -569,7 +569,7 @@
             android:name=".mvp.view.activity.MulPrintListActivity"
             android:configChanges="keyboardHidden"
             android:launchMode="singleTask"
-            android:screenOrientation="landscape"
+            android:screenOrientation="portrait"
             android:exported="false"
             android:windowSoftInputMode="stateHidden|stateAlwaysHidden|stateVisible|adjustPan" />
         <!-- 企业台账列表 -->
@@ -577,7 +577,7 @@
             android:name=".mvp.view.activity.CompanyAccountListActivity"
             android:configChanges="keyboardHidden"
             android:launchMode="singleTask"
-            android:screenOrientation="landscape"
+            android:screenOrientation="portrait"
             android:exported="false"
             android:windowSoftInputMode="stateHidden|stateAlwaysHidden|stateVisible|adjustPan" />
         <!-- 库存列表 -->
@@ -585,7 +585,7 @@
             android:name=".mvp.view.activity.StockListActivity"
             android:configChanges="keyboardHidden"
             android:launchMode="singleTask"
-            android:screenOrientation="landscape"
+            android:screenOrientation="portrait"
             android:exported="false"
             android:windowSoftInputMode="stateHidden|stateAlwaysHidden|stateVisible|adjustPan" />
         <!-- 库存明细列表 -->
@@ -593,7 +593,7 @@
             android:name=".mvp.view.activity.StockDetailListActivity"
             android:configChanges="keyboardHidden"
             android:launchMode="singleTask"
-            android:screenOrientation="landscape"
+            android:screenOrientation="portrait"
             android:exported="false"
             android:windowSoftInputMode="stateHidden|stateAlwaysHidden|stateVisible|adjustPan" />
 
@@ -602,42 +602,42 @@
         <activity
             android:name=".utils.scancode.CommonScanActivity"
             android:configChanges="keyboardHidden"
-            android:screenOrientation="landscape"
+            android:screenOrientation="portrait"
             android:exported="false"
             android:windowSoftInputMode="stateHidden|stateAlwaysHidden" />
         <!--  社会源收集列表  -->
         <activity
             android:name=".mvp.view.activity.hn.CollectListActivity"
             android:configChanges="keyboardHidden"
-            android:screenOrientation="landscape"
+            android:screenOrientation="portrait"
             android:exported="false"
             android:windowSoftInputMode="stateHidden|stateAlwaysHidden" />
         <!--  社会源收集信息  -->
         <activity
             android:name=".mvp.view.activity.hn.CollectInfoActivity"
             android:configChanges="keyboardHidden"
-            android:screenOrientation="landscape"
+            android:screenOrientation="portrait"
             android:exported="false"
             android:windowSoftInputMode="stateHidden|stateAlwaysHidden" />
         <!--  社会源收集信息子表  -->
         <activity
             android:name=".mvp.view.activity.hn.CollectInfoChildActivity"
             android:configChanges="keyboardHidden"
-            android:screenOrientation="landscape"
+            android:screenOrientation="portrait"
             android:exported="false"
             android:windowSoftInputMode="stateHidden|stateAlwaysHidden" />
         <!--  代产入出登记  -->
         <activity
             android:name=".mvp.view.activity.hn.CRCInfoActivity"
             android:configChanges="keyboardHidden"
-            android:screenOrientation="landscape"
+            android:screenOrientation="portrait"
             android:exported="false"
             android:windowSoftInputMode="stateHidden|stateAlwaysHidden" />
         <!--  代产入出登记2  -->
         <activity
             android:name=".mvp.view.activity.hn.NewCRCInfoActivity"
             android:configChanges="keyboardHidden"
-            android:screenOrientation="landscape"
+            android:screenOrientation="portrait"
             android:exported="false"
             android:windowSoftInputMode="stateHidden|stateAlwaysHidden">
             <!--            <intent-filter>-->
@@ -652,7 +652,7 @@
             android:name=".mvp.view.activity.jydw.SjInputListActivity"
             android:configChanges="keyboardHidden"
             android:launchMode="singleTask"
-            android:screenOrientation="landscape"
+            android:screenOrientation="portrait"
             android:exported="false"
             android:windowSoftInputMode="stateHidden|stateAlwaysHidden|stateVisible|adjustPan" />
         <!-- 收集入库信息 -->
@@ -660,7 +660,7 @@
             android:name=".mvp.view.activity.jydw.SjInputInfoActivity"
             android:configChanges="keyboardHidden"
             android:launchMode="standard"
-            android:screenOrientation="landscape"
+            android:screenOrientation="portrait"
             android:exported="false"
             android:windowSoftInputMode="stateHidden|stateAlwaysHidden|stateVisible|adjustPan" />
         <!-- 危废入库列表 -->
@@ -668,7 +668,7 @@
             android:name=".mvp.view.activity.jydw.WasteInputListActivity"
             android:configChanges="keyboardHidden"
             android:launchMode="singleTask"
-            android:screenOrientation="landscape"
+            android:screenOrientation="portrait"
             android:exported="false"
             android:windowSoftInputMode="stateHidden|stateAlwaysHidden|stateVisible|adjustPan" />
         <!-- 危废入库信息 -->
@@ -676,7 +676,7 @@
             android:name=".mvp.view.activity.jydw.WasteInputInfoActivity"
             android:configChanges="keyboardHidden"
             android:launchMode="singleTask"
-            android:screenOrientation="landscape"
+            android:screenOrientation="portrait"
             android:exported="false"
             android:windowSoftInputMode="stateHidden|stateAlwaysHidden|stateVisible|adjustPan" />
         <!-- 危废入库同步数据列表 -->
@@ -684,7 +684,7 @@
             android:name=".mvp.view.activity.jydw.WasteInputSyncActivity"
             android:configChanges="keyboardHidden"
             android:launchMode="singleTask"
-            android:screenOrientation="landscape"
+            android:screenOrientation="portrait"
             android:exported="false"
             android:windowSoftInputMode="stateHidden|stateAlwaysHidden|stateVisible|adjustPan" />
         <!-- 危废出库列表 -->
@@ -692,7 +692,7 @@
             android:name=".mvp.view.activity.jydw.WasteOutputListActivity"
             android:configChanges="keyboardHidden"
             android:launchMode="singleTask"
-            android:screenOrientation="landscape"
+            android:screenOrientation="portrait"
             android:exported="false"
             android:windowSoftInputMode="stateHidden|stateAlwaysHidden|stateVisible|adjustPan" />
         <!-- 危废出库信息 -->
@@ -700,7 +700,7 @@
             android:name=".mvp.view.activity.jydw.WasteOutputInfoActivity"
             android:configChanges="keyboardHidden"
             android:launchMode="singleTask"
-            android:screenOrientation="landscape"
+            android:screenOrientation="portrait"
             android:exported="false"
             android:windowSoftInputMode="stateHidden|stateAlwaysHidden|stateVisible|adjustPan" />
         <!-- 选择废物信息 -->
@@ -708,7 +708,7 @@
             android:name=".mvp.view.activity.jydw.SelectWasteActivity"
             android:configChanges="keyboardHidden"
             android:launchMode="singleTask"
-            android:screenOrientation="landscape"
+            android:screenOrientation="portrait"
             android:exported="false"
             android:windowSoftInputMode="stateHidden|stateAlwaysHidden|stateVisible|adjustPan" />
 
@@ -718,7 +718,7 @@
             android:name=".mvp.view.activity.hn.jydw.WasteInputListActivity"
             android:configChanges="keyboardHidden"
             android:launchMode="singleTask"
-            android:screenOrientation="landscape"
+            android:screenOrientation="portrait"
             android:exported="false"
             android:windowSoftInputMode="stateHidden|stateAlwaysHidden|stateVisible|adjustPan" />
         <!-- 危废入库信息 -->
@@ -726,7 +726,7 @@
             android:name=".mvp.view.activity.hn.jydw.WasteInputInfoActivity"
             android:configChanges="keyboardHidden"
             android:launchMode="singleTask"
-            android:screenOrientation="landscape"
+            android:screenOrientation="portrait"
             android:exported="false"
             android:windowSoftInputMode="stateHidden|stateAlwaysHidden|stateVisible|adjustPan" />
         <!-- 小微企业待入库信息 -->
@@ -734,7 +734,7 @@
             android:name=".mvp.view.activity.hn.jydw.SelectXwqyWasteAcitivity"
             android:configChanges="keyboardHidden"
             android:launchMode="singleTask"
-            android:screenOrientation="landscape"
+            android:screenOrientation="portrait"
             android:exported="false"
             android:windowSoftInputMode="stateHidden|stateAlwaysHidden|stateVisible|adjustPan" />
         <!-- 危废出库列表 -->
@@ -742,7 +742,7 @@
             android:name=".mvp.view.activity.hn.jydw.WasteOutputListActivity"
             android:configChanges="keyboardHidden"
             android:launchMode="singleTask"
-            android:screenOrientation="landscape"
+            android:screenOrientation="portrait"
             android:exported="false"
             android:windowSoftInputMode="stateHidden|stateAlwaysHidden|stateVisible|adjustPan" />
         <!-- 危废出库信息 -->
@@ -750,7 +750,7 @@
             android:name=".mvp.view.activity.hn.jydw.WasteOutputInfoActivity"
             android:configChanges="keyboardHidden"
             android:launchMode="singleTask"
-            android:screenOrientation="landscape"
+            android:screenOrientation="portrait"
             android:exported="false"
             android:windowSoftInputMode="stateHidden|stateAlwaysHidden|stateVisible|adjustPan" />
 
@@ -759,7 +759,7 @@
             android:name=".mvp.view.activity.jydw.JyAccountListActivity"
             android:configChanges="keyboardHidden"
             android:launchMode="singleTask"
-            android:screenOrientation="landscape"
+            android:screenOrientation="portrait"
             android:exported="false"
             android:windowSoftInputMode="stateHidden|stateAlwaysHidden|stateVisible|adjustPan" />
 
@@ -768,7 +768,7 @@
             android:name=".mvp.view.activity.jytz.JytzInputListActivity"
             android:configChanges="keyboardHidden"
             android:launchMode="singleTask"
-            android:screenOrientation="landscape"
+            android:screenOrientation="portrait"
             android:exported="false"
             android:windowSoftInputMode="stateHidden|stateAlwaysHidden|stateVisible|adjustPan" />
 
@@ -777,7 +777,7 @@
             android:name=".mvp.view.activity.jytz.JytzInputInfoActivity"
             android:configChanges="keyboardHidden"
             android:launchMode="singleTask"
-            android:screenOrientation="landscape"
+            android:screenOrientation="portrait"
             android:exported="false"
             android:windowSoftInputMode="stateHidden|stateAlwaysHidden|stateVisible|adjustPan" />
 
@@ -786,7 +786,7 @@
             android:name=".mvp.view.activity.jytz.JytzOutputListActivity"
             android:configChanges="keyboardHidden"
             android:launchMode="singleTask"
-            android:screenOrientation="landscape"
+            android:screenOrientation="portrait"
             android:exported="false"
             android:windowSoftInputMode="stateHidden|stateAlwaysHidden|stateVisible|adjustPan" />
 
@@ -795,7 +795,7 @@
             android:name=".mvp.view.activity.jytz.JytzOutputInfoActivity"
             android:configChanges="keyboardHidden"
             android:launchMode="singleTask"
-            android:screenOrientation="landscape"
+            android:screenOrientation="portrait"
             android:exported="false"
             android:windowSoftInputMode="stateHidden|stateAlwaysHidden|stateVisible|adjustPan" />
 
@@ -804,7 +804,7 @@
             android:name=".mvp.view.activity.jytz.JytzLyczInfoActivity"
             android:configChanges="keyboardHidden"
             android:launchMode="singleTask"
-            android:screenOrientation="landscape"
+            android:screenOrientation="portrait"
             android:exported="false"
             android:windowSoftInputMode="stateHidden|stateAlwaysHidden|stateVisible|adjustPan" />
 
@@ -813,7 +813,7 @@
             android:name=".mvp.view.activity.jytz.JytzLyczListActivity"
             android:configChanges="keyboardHidden"
             android:launchMode="singleTask"
-            android:screenOrientation="landscape"
+            android:screenOrientation="portrait"
             android:exported="false"
             android:windowSoftInputMode="stateHidden|stateAlwaysHidden|stateVisible|adjustPan" />
 
@@ -822,7 +822,7 @@
             android:name=".mvp.view.activity.jydw.JyStockListActivity"
             android:configChanges="keyboardHidden"
             android:launchMode="singleTask"
-            android:screenOrientation="landscape"
+            android:screenOrientation="portrait"
             android:exported="false"
             android:windowSoftInputMode="stateHidden|stateAlwaysHidden|stateVisible|adjustPan" />
 
@@ -831,7 +831,7 @@
             android:name=".mvp.view.activity.jydw.JyStockDetailListActivity"
             android:configChanges="keyboardHidden"
             android:launchMode="singleTask"
-            android:screenOrientation="landscape"
+            android:screenOrientation="portrait"
             android:exported="false"
             android:windowSoftInputMode="stateHidden|stateAlwaysHidden|stateVisible|adjustPan" />
 
@@ -841,7 +841,7 @@
             android:name=".mvp.view.activity.hn.SelectFormCodeActivity"
             android:configChanges="keyboardHidden"
             android:launchMode="singleTask"
-            android:screenOrientation="landscape"
+            android:screenOrientation="portrait"
             android:exported="false"
             android:windowSoftInputMode="stateHidden|stateAlwaysHidden|stateVisible|adjustPan" />
         <activity android:name=".mvp.view.activity.printer.DsTestPrinterActivity">
@@ -854,7 +854,7 @@
             android:name=".mvp.view.activity.SelectZyldListActivity"
             android:configChanges="keyboardHidden"
             android:launchMode="singleTask"
-            android:screenOrientation="landscape"
+            android:screenOrientation="portrait"
             android:exported="false"
             android:windowSoftInputMode="stateHidden|stateAlwaysHidden|stateVisible|adjustPan" />
 
@@ -863,7 +863,7 @@
             android:name=".mvp.view.activity.jydw.SjOutputListActivity"
             android:configChanges="keyboardHidden"
             android:launchMode="singleTask"
-            android:screenOrientation="landscape"
+            android:screenOrientation="portrait"
             android:exported="false"
             android:windowSoftInputMode="stateHidden|stateAlwaysHidden|stateVisible|adjustPan" />
 
@@ -873,7 +873,7 @@
             android:name=".mvp.view.activity.jydw.SjOutputInfoActivity"
             android:configChanges="keyboardHidden"
             android:launchMode="singleTask"
-            android:screenOrientation="landscape"
+            android:screenOrientation="portrait"
             android:exported="false"
             android:windowSoftInputMode="stateHidden|stateAlwaysHidden|stateVisible|adjustPan" />
 
@@ -882,7 +882,7 @@
             android:name=".mvp.view.activity.SelectHtbhListActivity"
             android:configChanges="keyboardHidden"
             android:launchMode="singleTask"
-            android:screenOrientation="landscape"
+            android:screenOrientation="portrait"
             android:exported="false"
             android:windowSoftInputMode="stateHidden|stateAlwaysHidden|stateVisible|adjustPan" />
 
@@ -891,7 +891,7 @@
             android:name=".mvp.view.activity.czdw.SjOutputLargeScanActivity"
             android:configChanges="keyboardHidden"
             android:launchMode="singleTask"
-            android:screenOrientation="landscape"
+            android:screenOrientation="portrait"
             android:exported="false"
             android:windowSoftInputMode="stateHidden|stateAlwaysHidden|stateVisible|adjustPan" />
 
@@ -900,7 +900,7 @@
             android:name=".test.MainActivity"
             android:configChanges="keyboardHidden"
             android:launchMode="singleTask"
-            android:screenOrientation="landscape"
+            android:screenOrientation="portrait"
             android:exported="false"
             android:windowSoftInputMode="stateHidden|stateAlwaysHidden|stateVisible|adjustPan" >
 
@@ -917,7 +917,7 @@
             android:name=".mvp.view.activity.xnbq.XnbqProductAndInputListActivity"
             android:configChanges="keyboardHidden"
             android:launchMode="singleTask"
-            android:screenOrientation="landscape"
+            android:screenOrientation="portrait"
             android:exported="false"
             android:windowSoftInputMode="stateHidden|stateAlwaysHidden|stateVisible|adjustPan" />
 
@@ -926,7 +926,7 @@
             android:name=".mvp.view.activity.xnbq.XnbqProductAndInputInfoActivity"
             android:configChanges="keyboardHidden"
             android:launchMode="singleTask"
-            android:screenOrientation="landscape"
+            android:screenOrientation="portrait"
             android:exported="false"
             android:windowSoftInputMode="stateHidden|stateAlwaysHidden|stateVisible|adjustPan" />
 
@@ -935,7 +935,7 @@
             android:name=".mvp.view.activity.zyld.ZyldListActivity"
             android:configChanges="keyboardHidden"
             android:launchMode="singleTask"
-            android:screenOrientation="landscape"
+            android:screenOrientation="portrait"
             android:exported="false"
             android:windowSoftInputMode="stateHidden|stateAlwaysHidden|stateVisible|adjustPan" />
 
@@ -944,7 +944,7 @@
             android:name=".mvp.view.activity.zyld.TodoZyldListActivity"
             android:configChanges="keyboardHidden"
             android:launchMode="singleTask"
-            android:screenOrientation="landscape"
+            android:screenOrientation="portrait"
             android:exported="false"
             android:windowSoftInputMode="stateHidden|stateAlwaysHidden|stateVisible|adjustPan" />
 
@@ -953,7 +953,7 @@
             android:name=".mvp.view.activity.zyld.ZyldZypchInfoActivity"
             android:configChanges="keyboardHidden"
             android:launchMode="singleTask"
-            android:screenOrientation="landscape"
+            android:screenOrientation="portrait"
             android:exported="false"
             android:windowSoftInputMode="stateHidden|stateAlwaysHidden|stateVisible|adjustPan" />
 
@@ -962,7 +962,7 @@
             android:name=".mvp.view.activity.zyld.ZyldInfoActivity"
             android:configChanges="keyboardHidden"
             android:launchMode="singleTask"
-            android:screenOrientation="landscape"
+            android:screenOrientation="portrait"
             android:exported="false"
             android:windowSoftInputMode="stateHidden|stateAlwaysHidden|stateVisible|adjustPan" />
 
@@ -971,7 +971,7 @@
             android:name=".mvp.view.activity.zyld.YsdwAddActivity"
             android:configChanges="keyboardHidden"
             android:launchMode="singleTask"
-            android:screenOrientation="landscape"
+            android:screenOrientation="portrait"
             android:exported="false"
             android:windowSoftInputMode="stateHidden|stateAlwaysHidden|stateVisible|adjustPan" />
 
@@ -980,7 +980,7 @@
             android:name=".mvp.view.activity.zyld.SelectJsdwListActivity"
             android:configChanges="keyboardHidden"
             android:launchMode="singleTask"
-            android:screenOrientation="landscape"
+            android:screenOrientation="portrait"
             android:exported="false"
             android:windowSoftInputMode="stateHidden|stateAlwaysHidden|stateVisible|adjustPan" />
 
@@ -989,7 +989,7 @@
             android:name=".mvp.view.activity.zyld.ZyldFwxxAddActivity"
             android:configChanges="keyboardHidden"
             android:launchMode="singleTask"
-            android:screenOrientation="landscape"
+            android:screenOrientation="portrait"
             android:exported="false"
             android:windowSoftInputMode="stateHidden|stateAlwaysHidden|stateVisible|adjustPan" />
 
@@ -998,7 +998,7 @@
             android:name=".mvp.view.activity.zyld.SelectMultiZypchListActivity"
             android:configChanges="keyboardHidden"
             android:launchMode="singleTask"
-            android:screenOrientation="landscape"
+            android:screenOrientation="portrait"
             android:exported="false"
             android:windowSoftInputMode="stateHidden|stateAlwaysHidden|stateVisible|adjustPan" />
 
@@ -1007,7 +1007,7 @@
             android:name=".mvp.view.activity.xnbq.XnbqCssbInfoActivity"
             android:configChanges="keyboardHidden"
             android:launchMode="singleTask"
-            android:screenOrientation="landscape"
+            android:screenOrientation="portrait"
             android:exported="false"
             android:windowSoftInputMode="stateHidden|stateAlwaysHidden|stateVisible|adjustPan" />
 
@@ -1016,7 +1016,7 @@
             android:name=".mvp.view.activity.xnbq.XnbqCssbListActivity"
             android:configChanges="keyboardHidden"
             android:launchMode="singleTask"
-            android:screenOrientation="landscape"
+            android:screenOrientation="portrait"
             android:exported="false"
             android:windowSoftInputMode="stateHidden|stateAlwaysHidden|stateVisible|adjustPan" />
 
@@ -1025,7 +1025,7 @@
             android:name=".mvp.view.activity.xnbq.XnbqLclclInfoActivity"
             android:configChanges="keyboardHidden"
             android:launchMode="singleTask"
-            android:screenOrientation="landscape"
+            android:screenOrientation="portrait"
             android:exported="false"
             android:windowSoftInputMode="stateHidden|stateAlwaysHidden|stateVisible|adjustPan" />
 
@@ -1034,7 +1034,7 @@
             android:name=".mvp.view.activity.xnbq.XnbqLclclListActivity"
             android:configChanges="keyboardHidden"
             android:launchMode="singleTask"
-            android:screenOrientation="landscape"
+            android:screenOrientation="portrait"
             android:exported="false"
             android:windowSoftInputMode="stateHidden|stateAlwaysHidden|stateVisible|adjustPan" />
 
@@ -1043,7 +1043,7 @@
             android:name=".mvp.view.activity.xnbq.XnbqCkzxlyczInfoActivity"
             android:configChanges="keyboardHidden"
             android:launchMode="singleTask"
-            android:screenOrientation="landscape"
+            android:screenOrientation="portrait"
             android:exported="false"
             android:windowSoftInputMode="stateHidden|stateAlwaysHidden|stateVisible|adjustPan" />
 
@@ -1052,7 +1052,7 @@
             android:name=".mvp.view.activity.xnbq.XnbqCkzxlyczListActivity"
             android:configChanges="keyboardHidden"
             android:launchMode="singleTask"
-            android:screenOrientation="landscape"
+            android:screenOrientation="portrait"
             android:exported="false"
             android:windowSoftInputMode="stateHidden|stateAlwaysHidden|stateVisible|adjustPan" />
 
@@ -1060,7 +1060,7 @@
         <activity android:name=".mvp.view.activity.bluetooth.BluetoothDeviceListActivity"
             android:configChanges="keyboardHidden"
             android:launchMode="singleTask"
-            android:screenOrientation="landscape"
+            android:screenOrientation="portrait"
             android:exported="false"
             android:windowSoftInputMode="stateHidden|stateAlwaysHidden|stateVisible|adjustPan" />
 

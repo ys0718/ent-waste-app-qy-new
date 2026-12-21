@@ -101,8 +101,7 @@
                 android:padding="@dimen/x10">
 
                 <include
-                    layout="@layout/layout_weight"
-                    android:visibility="gone" />
+                    layout="@layout/layout_weight" />
 
                 <!--预留绑定控件：WeightBaseActivity中ButterKnife绑定使用，当前表单暂不展示-->
                 <LinearLayout

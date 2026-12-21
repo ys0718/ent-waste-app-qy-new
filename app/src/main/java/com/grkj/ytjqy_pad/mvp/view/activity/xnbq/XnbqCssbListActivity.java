@@ -98,8 +98,8 @@ public class XnbqCssbListActivity extends BaseActivity<XnbqCssbListPresenter> im
     protected void initEventAndData(){
         registerRxBus();
         findViewById(R.id.ll_add2).setVisibility(View.GONE);
-        findViewById(R.id.ll_add3).setVisibility(View.GONE);
-        ((TextView)findViewById(R.id.tv_right1)).setText("新增");
+        ((TextView)findViewById(R.id.tv_right1)).setText("手动新增");
+        ((TextView)findViewById(R.id.tv_right2)).setText("称重新增");
         tv_title.setText("立产立清-产生申报");
         initRecycleView();
         refreshLayout.autoRefresh();
@@ -127,9 +127,16 @@ public class XnbqCssbListActivity extends BaseActivity<XnbqCssbListPresenter> im
     public void onViewClicked(View view){
         switch (view.getId()) {
 
-            //新增
+            //手动新增
             case R.id.ll_add:
                 goToActivity(new Intent(mContext, XnbqCssbInfoActivity.class),10);
+                break;
+
+            //称重新增
+            case R.id.ll_add3:
+
+                goToActivity(new Intent(mContext,XnbqCssbInfoActivity.class)
+                        .putExtra("isWeight",true),10);
                 break;
 
             // 返回

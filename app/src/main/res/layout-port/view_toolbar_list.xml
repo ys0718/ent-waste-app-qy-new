@@ -117,7 +117,7 @@
                         android:id="@+id/tv_left_bottom"
                         style="@style/Font24Style"
                         android:maxWidth="@dimen/x260"
-                        android:text="0.000"
+                        android:text="0.0000"
                         android:ellipsize="end"
                         android:maxLines="1"
                         android:textColor="@color/colorFontGreen"

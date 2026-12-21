@@ -562,6 +562,11 @@ public class OldHomeActivity extends BaseActivity<HomePresenter> implements Home
         }
     }
 
+    @Override
+    public void getDeadlineTipsSuccess(String tips) {
+
+    }
+
     //显示详情气泡弹窗
     private void showTips(TextView tv) {
         View tips_view = LayoutInflater.from(this).inflate(R.layout.dialog_tips, null);
