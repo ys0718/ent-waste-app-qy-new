@@ -26,9 +26,6 @@ public class ApiUrl {
     //检查更新
     public static final String URL_GET_NEW_VERSION = "/ent-waste-qy/sys/mobilePackage/getLastVersionByDwid";
 
-    //获取打印机信息
-    public static final String URL_GET_PRINTER_INFO = "/ent-waste-qy/baseinfo/ybqyDevice/getdefineSetup?deviceCode=";
-
     //保存标签类型
     public static final String URL_SAVE_LABEL_TYPE = "/ent-waste-qy/baseinfo/ybqyDevice/updateSetUp";
 
@@ -58,9 +55,6 @@ public class ApiUrl {
 
     //根据许可证ID获取废物类别列表
     public static final String URL_WASTE_TYPE_LIST_BY_XKZID = "/ent-waste-qy/baseinfo/gfybqyxxbaxkzxxfwxx/listJqgrid";
-
-    //根据许可证ID获取废物类别列表
-    public static final String URL_WASTE_TYPE_LIST_BY_ZCSSID = "/ent-waste-qy/baseinfo/ybqy/zcssFwxx/jqgrid";
 
     //产废登记列表
     public static final String URL_PRODUCT_RECORD_LIST = "/ent-waste-qy/ybqy/gfYbqyTzCs/getlistJqgrid";
@@ -143,9 +137,6 @@ public class ApiUrl {
     public static final String URL_PRINT_SK_LABEL = "/ent-waste-qy/app/gfappprintrecords/printSkLabel";
 
 
-//    //选择产废信息列表
-//    public static final String URL_SELECT_WASTE_LIST = "/ent-waste-qy/ybqy/gfYbqyTzCs/getNotClCSList";
-
     //选择产废信息列表
     public static final String URL_SELECT_WASTE_LIST = "/ent-waste-qy/ybqy/gfYbqyTzCs/getToRkList";
 
@@ -219,12 +210,6 @@ public class ApiUrl {
 
     //虚拟标签-根据id查询产生申报台账
     public static final String URL_XNBQ_CSSB_INFO = "/ent-waste-qy/ybqy/gfYbqyTzCkZxlyczXnbq/getYbqyTzCkZxlyczById";
-
-    //虚拟标签-根据id查询产生申报台账
-    public static final String URL_XNBQ_CSSB_INFO_BY_ID = "/ent-waste-qy/ybqy/gfYbqyTzNewCsXnbq/getCsXnbqById";
-
-    //虚拟标签-根据id查询产生申报-立产立处理
-    public static final String URL_XNBQ_CSSB_LCLCL = "/ent-waste-qy/ybqy/gfYbqyTzXnbqLclqLclzy/getByCsSbId";
 
     //保存-入库
     public static final String URL_PRODUCT_INPUT_SAVE = "/ent-waste-qy/ybqy/tzRk/save";
@@ -304,7 +289,6 @@ public class ApiUrl {
 
     //自行利用列表
     public static final String URL_PRODUCT_ZXLY_LIST = "/ent-waste-qy/ybqy/tzCkZxlycz/listPage";
-//    public static final String URL_PRODUCT_ZXLY_LIST = "/ent-waste-qy/ybqy/tzCkZxlycz/listJqgrid";
 
     //自行利用-废物信息列表
     public static final String URL_PRODUCT_ZXLY_FWXX_LIST = "/ent-waste-qy/ybqy/tzCkZxlyczFwxx/listPage";
@@ -345,12 +329,6 @@ public class ApiUrl {
     //删除-委外利用
     public static final String URL_PRODUCT_WWLY_DELETE = "/ent-waste-qy/ybqy/tzCkWwlycz/delete/";
 
-
-    //标签信息-产生登记
-    public static final String URL_LABEL_INFO_CS = "/ent-waste-qy/ybqy/gfYbqyTzCs/getCsLabelData";
-
-    //标签信息-入库
-    public static final String URL_LABEL_INFO = "/ent-waste-qy/ybqy/tzRk/getLabelData";
 
     //标签信息-产入出
     public static final String URL_LABEL_INFO_LIST = "/ent-waste-qy/app/IntegratedMachine/getLableInfo";

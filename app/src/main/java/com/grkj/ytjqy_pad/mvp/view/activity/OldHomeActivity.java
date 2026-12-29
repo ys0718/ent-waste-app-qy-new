@@ -43,6 +43,7 @@ import com.grkj.ytjqy_pad.utils.common.SPUtils;
 import com.grkj.ytjqy_pad.utils.common.ToastUtil;
 import com.grkj.ytjqy_pad.utils.popwindow.SelectPopupWindowBean;
 import com.grkj.ytjqy_pad.utils.view.GrRecyclerView;
+import com.grkj.ytjqy_pad.utils.view.MarqueeTextView;
 import com.grkj.ytjqy_pad.utils.view.NoticeDialog;
 import com.grkj.ytjqy_pad.utils.view.RefreshUtils;
 import com.grkj.ytjqy_pad.utils.view.listdialog.WarmingDialog;
@@ -88,6 +89,9 @@ public class OldHomeActivity extends BaseActivity<HomePresenter> implements Home
     @BindView(R.id.btnRv)
     GrRecyclerView btnRv;
 
+    @BindView(R.id.marqueeView)
+    MarqueeTextView marqueeView;
+
     SmartRefreshLayout refresh_layout;
 
     private String menuListStr;
@@ -118,6 +122,7 @@ public class OldHomeActivity extends BaseActivity<HomePresenter> implements Home
 
         getHnDwList();
         mPresenter.getLastedNotice();
+        mPresenter.getDeadlineTips();
         initBottom();
     }
 
@@ -564,7 +569,12 @@ public class OldHomeActivity extends BaseActivity<HomePresenter> implements Home
 
     @Override
     public void getDeadlineTipsSuccess(String tips) {
-
+        if (TextUtils.isEmpty(tips)){
+            marqueeView.setVisibility(View.GONE);
+        }else {
+            marqueeView.setVisibility(View.VISIBLE);
+            marqueeView.setText(tips);
+        }
     }
 
     //显示详情气泡弹窗

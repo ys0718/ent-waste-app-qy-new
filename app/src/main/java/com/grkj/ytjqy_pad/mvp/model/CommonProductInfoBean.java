@@ -184,6 +184,9 @@ public class CommonProductInfoBean extends BaseBean {
     public String zxlyczsj;//自行利用处置时间
 
     public String zxlyczl;//自行利用处置量
+    public String originalRkl;//原始入库量
+
+    public String tzyy;//调整理由
 
 
     //出库子表

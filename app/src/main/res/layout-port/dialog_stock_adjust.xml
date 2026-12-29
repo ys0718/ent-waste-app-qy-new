@@ -1,0 +1,247 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 确认库存调整弹窗（竖屏） -->
+<android.support.v7.widget.CardView
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_margin="@dimen/x15"
+    app:cardCornerRadius="@dimen/x10">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="@color/white"
+        android:orientation="vertical">
+
+        <!-- 标题栏 -->
+        <RelativeLayout
+            android:layout_width="match_parent"
+            android:layout_height="@dimen/x40"
+            android:background="@drawable/bg_kc_tz_title"
+            android:paddingLeft="@dimen/x15"
+            android:paddingRight="@dimen/x10">
+
+            <TextView
+                android:id="@+id/tv_title"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_centerVertical="true"
+                android:text="确认库存调整"
+                android:textColor="@color/white"
+                android:textSize="@dimen/x18"
+                android:textStyle="bold" />
+
+            <ImageView
+                android:id="@+id/iv_close"
+                android:layout_width="@dimen/x28"
+                android:layout_height="@dimen/x28"
+                android:layout_alignParentRight="true"
+                android:layout_centerVertical="true"
+                android:padding="@dimen/x3"
+                android:src="@drawable/ic_dialog_close" />
+
+        </RelativeLayout>
+
+        <!-- 内容 -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:padding="@dimen/x15">
+
+            <!-- 警告提示 -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:background="@drawable/bg_kc_tz_warning"
+                android:gravity="top"
+                android:orientation="horizontal"
+                android:padding="@dimen/x10">
+
+                <ImageView
+                    android:layout_width="@dimen/x30"
+                    android:layout_height="@dimen/x30"
+                    android:layout_marginTop="@dimen/x2"
+                    android:contentDescription="@null"
+                    android:src="@drawable/ic_kc_tz_warning" />
+
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginLeft="@dimen/x10"
+                    android:layout_weight="1"
+                    android:orientation="vertical">
+
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:lineSpacingExtra="@dimen/x3"
+                        android:text="出库量与入库量不一致。确认保存后，将向国家平台申请库存调整，并把以下批次的产生量和入库量同步调整为出库量。"
+                        android:textColor="@color/color_kc_tz_warning_text"
+                        android:textSize="@dimen/x15"
+                        android:textStyle="bold" />
+
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="@dimen/x5"
+                        android:lineSpacingExtra="@dimen/x3"
+                        android:text="出库时间必须是当天，并且晚于实际库存调整时间。系统会根据国家平台回执，自动将本次出库时间统一调整到最晚的实际库存调整时间之后。"
+                        android:textColor="@color/color_kc_tz_warning_text"
+                        android:textSize="@dimen/x15" />
+
+                </LinearLayout>
+
+            </LinearLayout>
+
+            <!-- 批次信息表 -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/x12"
+                android:background="@drawable/bg_kc_tz_table"
+                android:orientation="vertical">
+
+                <!-- 表头 -->
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="@dimen/x36"
+                    android:background="@drawable/bg_kc_tz_table_header"
+                    android:orientation="horizontal">
+
+                    <TextView
+                        style="@style/KcTzTableTextStyle"
+                        android:layout_width="0dp"
+                        android:layout_weight="1.3"
+                        android:paddingLeft="@dimen/x5"
+                        android:text="入库批次号" />
+
+                    <View style="@style/KcTzTableDividerStyle" />
+
+                    <TextView
+                        style="@style/KcTzTableTextStyle"
+                        android:layout_width="0dp"
+                        android:layout_weight="1"
+                        android:text="原入库量" />
+
+                    <View style="@style/KcTzTableDividerStyle" />
+
+                    <TextView
+                        style="@style/KcTzTableTextStyle"
+                        android:layout_width="0dp"
+                        android:layout_weight="1"
+                        android:text="出库量" />
+
+                    <View style="@style/KcTzTableDividerStyle" />
+
+                    <TextView
+                        style="@style/KcTzTableTextStyle"
+                        android:layout_width="0dp"
+                        android:layout_weight="1.5"
+                        android:text="库存调整理由（必选）" />
+
+                </LinearLayout>
+
+                <View
+                    android:layout_width="match_parent"
+                    android:layout_height="@dimen/x1"
+                    android:background="@color/color_kc_tz_table_border" />
+
+                <!-- 数据行 -->
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="@dimen/x46"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal">
+
+                    <TextView
+                        android:id="@+id/tv_rkpch"
+                        style="@style/KcTzTableTextStyle"
+                        android:layout_width="0dp"
+                        android:layout_weight="1.3"
+                        android:ellipsize="middle"
+                        android:paddingLeft="@dimen/x5"
+                        android:textColor="@color/colorFontA" />
+
+                    <View style="@style/KcTzTableDividerStyle" />
+
+                    <TextView
+                        android:id="@+id/tv_rkl"
+                        style="@style/KcTzTableTextStyle"
+                        android:layout_width="0dp"
+                        android:layout_weight="1"
+                        android:textColor="@color/colorFontA" />
+
+                    <View style="@style/KcTzTableDividerStyle" />
+
+                    <TextView
+                        android:id="@+id/tv_ckl"
+                        style="@style/KcTzTableTextStyle"
+                        android:layout_width="0dp"
+                        android:layout_weight="1"
+                        android:textColor="@color/colorFontA" />
+
+                    <View style="@style/KcTzTableDividerStyle" />
+
+                    <!-- 库存调整理由下拉 -->
+                    <LinearLayout
+                        android:id="@+id/ll_reason"
+                        style="@style/KcTzSpinnerStyle"
+                        android:layout_width="0dp"
+                        android:layout_height="@dimen/x30"
+                        android:paddingHorizontal="@dimen/x5"
+                        android:layout_weight="1.5"
+                        android:background="@drawable/bg_kc_tz_spinner"
+                        android:paddingLeft="@dimen/x5"
+                        android:paddingRight="@dimen/x5">
+
+                        <TextView
+                            android:id="@+id/tv_reason"
+                            style="@style/KcTzSpinnerTextStyle"
+                            android:textSize="@dimen/x14"
+                            android:hint="请选择库存调整理由" />
+
+                        <ImageView
+                            android:id="@+id/iv_reason_arrow"
+                            android:layout_width="@dimen/x12"
+                            android:layout_height="@dimen/x12"
+                            android:layout_marginLeft="@dimen/x3"
+                            android:contentDescription="@null"
+                            android:src="@drawable/ic_spinner_arrow_down" />
+
+                    </LinearLayout>
+
+                </LinearLayout>
+
+            </LinearLayout>
+
+            <!-- 底部保存按钮 -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="@dimen/x44"
+                android:layout_marginTop="@dimen/x10"
+                android:gravity="right|center_vertical"
+                android:orientation="horizontal">
+
+                <LinearLayout
+                    android:id="@+id/ll_save"
+                    android:layout_width="wrap_content"
+                    android:layout_height="@dimen/x42"
+                    android:background="@drawable/button_style1"
+                    android:gravity="center">
+
+                    <TextView
+                        style="@style/BtnFontStyle"
+                        android:padding="0dp"
+                        android:text="保存" />
+
+                </LinearLayout>
+
+            </LinearLayout>
+
+        </LinearLayout>
+
+    </LinearLayout>
+
+</android.support.v7.widget.CardView>

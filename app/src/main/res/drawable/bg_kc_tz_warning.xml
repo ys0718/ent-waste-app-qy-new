@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 库存调整弹窗警告提示背景 -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android">
+    <solid android:color="@color/color_kc_tz_warning_bg" />
+    <corners android:radius="@dimen/x5" />
+</shape>

@@ -580,6 +580,7 @@
 
                                 <com.grkj.ytjqy_pad.utils.view.AddNumberView
                                     android:id="@+id/add_view"
+                                    android:layout_weight="1"
                                     android:layout_width="wrap_content"
                                     android:layout_height="wrap_content"
                                     android:layout_alignParentRight="true"
@@ -683,7 +684,7 @@
 
                             <LinearLayout style="@style/SearchSpinnerLayoutStyle">
 
-                                <com.grkj.ytjqy_pad.utils.popwindow.spinner.SearchSpinner
+                                <com.grkj.ytjqy_pad.utils.popwindow.spinner.HistorySearchSpinner
                                     android:id="@+id/editSpinner_14"
                                     android:layout_width="match_parent"
                                     android:layout_height="wrap_content"

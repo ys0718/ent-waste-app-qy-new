@@ -668,7 +668,7 @@
 
                             <LinearLayout style="@style/SearchSpinnerLayoutStyle">
 
-                                <com.grkj.ytjqy_pad.utils.popwindow.spinner.SearchSpinner
+                                <com.grkj.ytjqy_pad.utils.popwindow.spinner.HistorySearchSpinner
                                     android:id="@+id/editSpinner_14"
                                     android:layout_width="match_parent"
                                     android:layout_height="wrap_content"

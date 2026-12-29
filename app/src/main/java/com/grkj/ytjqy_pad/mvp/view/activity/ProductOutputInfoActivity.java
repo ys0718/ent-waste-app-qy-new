@@ -38,6 +38,7 @@ import com.grkj.ytjqy_pad.utils.view.AddNumberView;
 import com.grkj.ytjqy_pad.utils.view.MyLinearLayout;
 import com.grkj.ytjqy_pad.utils.view.RoundCornerDialog;
 import com.grkj.ytjqy_pad.utils.view.ScanDialog;
+import com.grkj.ytjqy_pad.utils.view.StockAdjustDialog;
 import com.socks.library.KLog;
 
 import java.util.ArrayList;
@@ -206,6 +207,14 @@ public class ProductOutputInfoActivity extends WeightBaseActivity<ProductOutputI
     @BindView(R.id.ll_scan)
     LinearLayout ll_scan;
 
+    //原入库量布局
+    @BindView(R.id.ll_item8_1)
+    LinearLayout ll_item8_1;
+
+    //原入库量
+    @BindView(R.id.et_item8_1)
+    EditText et_item8_1;
+
     //修改时不可编辑布局
     @BindView(R.id.ll_clickable)
     MyLinearLayout ll_clickable;
@@ -273,7 +282,7 @@ public class ProductOutputInfoActivity extends WeightBaseActivity<ProductOutputI
                 ll_check.setVisibility(View.VISIBLE);
                 ll_handle.setVisibility(View.VISIBLE);
             }
-
+            ll_save.setVisibility(View.GONE);
             et_item8.setText(mData.ckl);
             ll_print.setVisibility(View.VISIBLE);
 
@@ -294,7 +303,7 @@ public class ProductOutputInfoActivity extends WeightBaseActivity<ProductOutputI
 
         mPresenter.getZcssList(true);
         Map<String, String> map = new HashMap<>();
-        map.put("types", "废物特性,物理特性,包装方式,计量单位,处理方式及去向,包装材质,包装规模,出库去向");
+        map.put("types", "废物特性,物理特性,包装方式,计量单位,处理方式及去向,包装材质,包装规模,出库去向,产生库存量调整原因");
         mPresenter.getParamList(map);
         mPresenter.getUserList("");
         mPresenter.getReceiverList("");
@@ -376,6 +385,7 @@ public class ProductOutputInfoActivity extends WeightBaseActivity<ProductOutputI
         } else if (resultCode == 11) { //选择废物类别
             String selectBeanStr = data.getStringExtra("selectBean");
             wasteSelectBean = GsonUtil.GsonToBean(selectBeanStr, CommonProductInfoBean.class);
+            ll_item8_1.setVisibility(View.VISIBLE);
             initWasteInfo();
         } else if (resultCode == 13 && !isWeight) { //校准
             setResult(9);
@@ -393,6 +403,7 @@ public class ProductOutputInfoActivity extends WeightBaseActivity<ProductOutputI
         et_item4.setText(wasteSelectBean.fwdlmc);
         et_item6.setText(wasteSelectBean.fwxlbh);
         et_item7.setText(wasteSelectBean.fwxxmc);
+        et_item8_1.setText(wasteSelectBean.rkl + wasteSelectBean.jldw);
 
         mData.qrcodeUrl = wasteSelectBean.qrcodeUrl;
         mData.fwdlbh = wasteSelectBean.fwdlbh;
@@ -577,7 +588,11 @@ public class ProductOutputInfoActivity extends WeightBaseActivity<ProductOutputI
 
 
                 if (TextUtils.isEmpty(checkEmpty())) {
-                    showSaveDialog();
+                    if (isNeedKcTz()) {//出库量与原入库量不一致时，需确认库存调整
+                        showStockAdjustDialog();
+                    } else {
+                        showSaveDialog();
+                    }
                 } else {
                     ToastUtil.showToast(mContext, checkEmpty());
                 }
@@ -784,6 +799,54 @@ public class ProductOutputInfoActivity extends WeightBaseActivity<ProductOutputI
     }
 
 
+    //库存调整理由列表（字典"产生库存量调整原因"）
+    private List<ParamListBean> kcTzReasonList = new ArrayList<>();
+    private StockAdjustDialog stockAdjustDialog;
+
+    /**
+     * 出库量与原入库量是否不一致（不一致时需选择库存调整理由）
+     */
+    private boolean isNeedKcTz() {
+        String rkl = getOriginalRkl();
+        if (TextUtils.isEmpty(mData.ckl) || TextUtils.isEmpty(rkl)) {
+            return false;
+        }
+        try {
+            return Math.abs(Double.parseDouble(mData.ckl) - Double.parseDouble(rkl)) > 0.000001;
+        } catch (NumberFormatException e) {
+            return !mData.ckl.equals(rkl);
+        }
+    }
+
+    //原入库量：优先取页面显示值，其次取所选废物信息，最后取出库记录自带值
+    private String getOriginalRkl() {
+        if (wasteSelectBean != null && !TextUtils.isEmpty(wasteSelectBean.rkl)) {
+            return wasteSelectBean.rkl;
+        } else {
+            return mData.rkl;
+        }
+    }
+
+    //确认库存调整弹窗
+    private void showStockAdjustDialog() {
+        if (stockAdjustDialog != null && stockAdjustDialog.isShowing()) {
+            return;
+        }
+        stockAdjustDialog = new StockAdjustDialog(mContext);
+        stockAdjustDialog.setBatchInfo(mData.rkpch, getOriginalRkl(), mData.ckl, mData.jldw);
+        stockAdjustDialog.setReasonList(kcTzReasonList);
+        stockAdjustDialog.setOnSaveListener(reason -> {
+            mData.tzyy = reason.code;
+            mData.originalRkl = mData.rkl;
+            Map<String, String> map = GsonUtil.GsonToMaps(GsonUtil.GsonToString(mData));
+            //与原页面保存一致，走通用出库保存接口，成功后由saveDataSuccess处理
+            mPresenter.saveData(map, ApiUrl.URL_PRODUCT_OUTPUT_SAVE);
+            stockAdjustDialog.dismiss();
+        });
+        stockAdjustDialog.show();
+    }
+
+
     @Override
     protected ProductOutputInfoPresenter createPresenter() {
         return new ProductOutputInfoPresenter();
@@ -846,6 +909,9 @@ public class ProductOutputInfoActivity extends WeightBaseActivity<ProductOutputI
         String json = GsonUtil.GsonToString(list);
         allParamList = GsonUtil.JsonToList(json, ParamListBean.class);
 
+        //提取"产生库存量调整原因"字典，作为库存调整弹窗的下拉数据
+        initKcTzReasonList();
+
         initTypeByQx();
 
         if (!TextUtils.isEmpty(mData.id)) {
@@ -871,6 +937,21 @@ public class ProductOutputInfoActivity extends WeightBaseActivity<ProductOutputI
 //            ll_check.setVisibility(View.VISIBLE);
 //            showCheckDialog();
 //        }
+    }
+
+    //从字典列表中提取"产生库存量调整原因"，供库存调整弹窗下拉使用
+    private void initKcTzReasonList() {
+        kcTzReasonList.clear();
+        for (int i = 0; i < allParamList.size(); i++) {
+            List<ParamListBean> childList = allParamList.get(i).childList;
+            if (childList != null && "产生库存量调整原因".equals(allParamList.get(i).type)) {
+                kcTzReasonList.addAll(childList);
+            }
+        }
+        //弹窗正在展示时同步刷新下拉数据
+        if (stockAdjustDialog != null && stockAdjustDialog.isShowing()) {
+            stockAdjustDialog.setReasonList(kcTzReasonList);
+        }
     }
 
     //根据去向初始化自行/委外类型

@@ -92,7 +92,7 @@
                     android:layout_width="@dimen/x300"
                     android:layout_height="wrap_content"
                     android:layout_marginRight="@dimen/x10"
-                    android:background="@drawable/bg_edittext"
+                    android:background="@mipmap/bg_edittext"
                     android:gravity="left|center">
 
                     <EditText
@@ -102,8 +102,7 @@
                         android:layout_weight="1"
                         android:background="@null"
                         android:gravity="left"
-                        android:hint="请输入入库批次"
-                        android:inputType="numberDecimal" />
+                        android:hint="请输废物详细名称"/>
 
                 </LinearLayout>
 

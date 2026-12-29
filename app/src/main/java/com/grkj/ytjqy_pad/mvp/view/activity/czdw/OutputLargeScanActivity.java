@@ -123,9 +123,11 @@ public class OutputLargeScanActivity extends ScanBaseActivity<OutputLargeScanPre
 
     private Map<String, String> params = new HashMap<>();
 
+    private String currentTime = null;
+
     @Override
     protected void initEventAndData() {
-
+        currentTime = DateTimeUtil.getCurrentDate();
         isPlck = getIntent().getBooleanExtra("is_plck", false);
         findViewById(R.id.ll_scan_hor).setVisibility(isPlck ? View.GONE : View.VISIBLE);
         if (isPlck) {
@@ -275,7 +277,7 @@ public class OutputLargeScanActivity extends ScanBaseActivity<OutputLargeScanPre
                                 if (!TextUtils.isEmpty(dwid)) {
                                     newData.xwqyDwid = dwid;
                                 }
-                                newData.cksj = DateTimeUtil.getCurrentDate();
+                                newData.cksj = currentTime;
                                 newData.fwId = newData.id;
 
                                 newData.rkQrcodeValue = newData.qrcodeValue;

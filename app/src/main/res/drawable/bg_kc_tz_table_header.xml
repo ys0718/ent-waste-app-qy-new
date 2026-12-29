@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 库存调整弹窗-表头背景（仅上侧圆角） -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android">
+    <solid android:color="@color/color_kc_tz_table_header_bg" />
+    <corners
+        android:topLeftRadius="@dimen/x5"
+        android:topRightRadius="@dimen/x5" />
+</shape>

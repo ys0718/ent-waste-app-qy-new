@@ -689,15 +689,15 @@
                                 android:text="@string/str_input_item12" />
 
 
-                                <com.grkj.ytjqy_pad.utils.view.AddNumberView
-                                    android:id="@+id/add_view"
-                                    android:layout_width="wrap_content"
-                                    android:layout_height="wrap_content"
-                                    android:layout_alignParentRight="true"
-                                    android:layout_centerInParent="true"
-                                    android:layout_gravity="center"
-                                    android:gravity="center" />
-
+                            <com.grkj.ytjqy_pad.utils.view.AddNumberView
+                                android:id="@+id/add_view"
+                                android:layout_weight="1"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_alignParentRight="true"
+                                android:layout_centerInParent="true"
+                                android:layout_gravity="center"
+                                android:gravity="center" />
 
                         </LinearLayout>
 

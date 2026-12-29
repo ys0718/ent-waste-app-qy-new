@@ -1109,6 +1109,8 @@ public class NewPrintContentUtilsV3 {
 
 
         if (isV4Robot) {
+
+            isReversal = true;
             switch (type) {
                 case PRINT_TYPE_10:
                     width = 800;

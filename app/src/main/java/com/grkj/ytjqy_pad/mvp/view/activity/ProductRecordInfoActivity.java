@@ -104,7 +104,7 @@ public class ProductRecordInfoActivity extends WeightBaseActivity<ProductRecordI
 
     //产生部门经办人
     @BindView(R.id.editSpinner_14)
-    SearchSpinner editSpinner_14;
+    HistorySearchSpinner editSpinner_14;
 
     //产生部门经办人手机
     @BindView(R.id.editSpinner_15)
@@ -188,10 +188,11 @@ public class ProductRecordInfoActivity extends WeightBaseActivity<ProductRecordI
             isNew = true;
             mData = new CommonProductInfoBean();
             et_item2.setText(DateTimeUtil.getCurrentDate());
-            editSpinner_14.setText(SPUtils.get(mContext, Constants.USER_NAME, "").toString());
+//            editSpinner_14.setText(SPUtils.get(mContext, Constants.USER_NAME, "").toString());
             mData.jldw = getJldw();
             et_item17.setText(mData.jldw);
             handleReadOnly(false);
+            editSpinner_14.setDefaultText();
             editSpinner_15.setDefaultText();
 
         } else {
@@ -235,6 +236,7 @@ public class ProductRecordInfoActivity extends WeightBaseActivity<ProductRecordI
 
         mPresenter.getTypeList();
         mPresenter.getUserList("");
+        editSpinner_14.setKey(Constants.KEY_ZCJBR);
         editSpinner_15.setKey(Constants.KEY_ZCJBRSJ);
 
         Map<String, String> map = new HashMap<>();
@@ -369,6 +371,7 @@ public class ProductRecordInfoActivity extends WeightBaseActivity<ProductRecordI
                 mData.jldw = et_item17.getText().toString();
                 mData.lrfs = isWeight ? "1" : "";
                 editSpinner_15.clearFocus();
+                editSpinner_14.clearFocus();
 
                 String deviceCode = SPUtils.get(mContext, "DEVICE_CODE", "").toString();
                 mData.deviceCode = deviceCode;
@@ -564,35 +567,35 @@ public class ProductRecordInfoActivity extends WeightBaseActivity<ProductRecordI
 
     @Override
     public void getUserListSuccess(List<UserBean> list) {
-        String json = GsonUtil.GsonToString(list);
-        userList = GsonUtil.JsonToList(json, UserBean.class);
-        temFromList = userList;
-
-        if (temFromList.size() == 0) {
-            editSpinner_14.setHint("请输入");
-            editSpinner_14.setText(SPUtils.get(mContext, Constants.USER_NAME, "").toString());
-            return;
-        }
-
-        List<Select> selectList = new ArrayList<>();
-        for (int i = 0; i < temFromList.size(); i++) {
-            Select bean = new Select(temFromList.get(i).name, temFromList.get(i).name);
-            selectList.add(bean);
-        }
-        editSpinner_14.setItemData(selectList);
-        editSpinner_14.setDisabled(false);
-        if (!TextUtils.isEmpty(mData.jbr)) {
-            editSpinner_14.setText(mData.jbr);
-        }
-        editSpinner_14.setOnInsertListener(new SearchSpinner.onInsertListener() {
-            @Override
-            public void insertChange(String name, String value, boolean isFromSelect) {
-                mData.jbr = name;
-//                if (!isFromSelect) {//如果是输入或者是为空的时候筛选
-//                    mPresenter.getUserList(name);
-//                }
-            }
-        });
+//        String json = GsonUtil.GsonToString(list);
+//        userList = GsonUtil.JsonToList(json, UserBean.class);
+//        temFromList = userList;
+//
+//        if (temFromList.size() == 0) {
+//            editSpinner_14.setHint("请输入");
+//            editSpinner_14.setText(SPUtils.get(mContext, Constants.USER_NAME, "").toString());
+//            return;
+//        }
+//
+//        List<Select> selectList = new ArrayList<>();
+//        for (int i = 0; i < temFromList.size(); i++) {
+//            Select bean = new Select(temFromList.get(i).name, temFromList.get(i).name);
+//            selectList.add(bean);
+//        }
+//        editSpinner_14.setItemData(selectList);
+//        editSpinner_14.setDisabled(false);
+//        if (!TextUtils.isEmpty(mData.jbr)) {
+//            editSpinner_14.setText(mData.jbr);
+//        }
+//        editSpinner_14.setOnInsertListener(new SearchSpinner.onInsertListener() {
+//            @Override
+//            public void insertChange(String name, String value, boolean isFromSelect) {
+//                mData.jbr = name;
+////                if (!isFromSelect) {//如果是输入或者是为空的时候筛选
+////                    mPresenter.getUserList(name);
+////                }
+//            }
+//        });
 
     }
 

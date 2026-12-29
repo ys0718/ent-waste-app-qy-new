@@ -306,6 +306,7 @@
     <string name="str_output_item6">废物代码：</string>
     <string name="str_output_item7">危险特性：</string>
     <string name="str_output_item8"><font color="#e51e5f">*</font>出库量：</string>
+    <string name="str_output_item8_1">原入库量：</string>
     <string name="str_output_item9">容器/包装编码：</string>
     <string name="str_output_item10">入库批次编码：</string>
     <string name="str_output_item11"><font color="#e51e5f">*</font>容器/包装类型：</string>

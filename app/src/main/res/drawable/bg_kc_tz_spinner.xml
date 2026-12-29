@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 库存调整弹窗下拉选择框背景：按下/展开时蓝色边框，默认灰色边框 -->
+<selector xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:state_pressed="true">
+        <shape>
+            <solid android:color="@color/white" />
+            <stroke android:width="@dimen/x1" android:color="@color/colorFontBlue" />
+            <corners android:radius="@dimen/x5" />
+        </shape>
+    </item>
+    <item android:state_selected="true">
+        <shape>
+            <solid android:color="@color/white" />
+            <stroke android:width="@dimen/x1" android:color="@color/colorFontBlue" />
+            <corners android:radius="@dimen/x5" />
+        </shape>
+    </item>
+    <item>
+        <shape>
+            <solid android:color="@color/white" />
+            <stroke android:width="@dimen/x1" android:color="@color/color_kc_tz_spinner_border" />
+            <corners android:radius="@dimen/x5" />
+        </shape>
+    </item>
+</selector>

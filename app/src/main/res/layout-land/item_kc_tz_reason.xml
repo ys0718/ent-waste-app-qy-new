@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 库存调整理由下拉列表项 -->
+<TextView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+android:id/text1"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:minHeight="@dimen/x36"
+    android:gravity="center_vertical"
+    android:paddingLeft="@dimen/x10"
+    android:paddingTop="@dimen/x5"
+    android:paddingRight="@dimen/x10"
+    android:paddingBottom="@dimen/x5"
+    android:textColor="@color/colorFontA"
+    android:textSize="@dimen/x16"
+    android:maxLines="2"
+    android:ellipsize="end" />

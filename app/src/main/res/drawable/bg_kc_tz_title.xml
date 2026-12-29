@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 库存调整弹窗标题栏背景（圆角由外层CardView裁切） -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android">
+    <solid android:color="@color/color_kc_tz_title_bg" />
+</shape>

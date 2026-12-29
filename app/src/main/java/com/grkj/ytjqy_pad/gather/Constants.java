@@ -60,6 +60,8 @@ public class Constants {
     public static final String KEY_CK = "CKysjbr";
     public static final String KEY_JBRSJ = "jbrsj";
     public static final String KEY_ZCJBRSJ = "zcjbrsj";
+
+    public static final String KEY_ZCJBR = "zcjbr";
     public static final String KEY_JZ = "Jzqksm";
 
     public static final String KEY_YSDWMC = "ysdwmc";
